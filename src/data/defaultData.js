@@ -63,6 +63,18 @@ export const defaultPortfolioData = {
       featured: true
     },
     {
+      id: "p-ev-bike",
+      title: "Smart EV Bike & Intelligent BMS Platform",
+      shortDesc: "Electric bike conversion featuring custom lithium battery pack manufacturing, smart BMS IoT telemetry, and predictive thermal circularity.",
+      longDesc: "Hands-on electric vehicle engineering and embedded systems project featuring custom lithium-ion battery pack assembly, precision cell spot-welding, and active Battery Management System (BMS) integration. Integrated ESP32 microcontroller telemetry broadcasting real-time pack voltage, current, and cell temperatures over MQTT/WebSockets to the EVGUARD circularity intelligence platform for AI-powered State of Charge (SoC), State of Health (SoH) monitoring, and cell balancing.",
+      category: "Hardware & EV",
+      tags: ["EV Engineering", "Lithium Battery Pack", "Smart BMS", "IoT Telemetry", "ESP32", "MQTT", "Hardware Assembly"],
+      image: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&q=80&w=800",
+      liveUrl: "",
+      githubUrl: "https://github.com/tnjoker0007/evguard",
+      featured: true
+    },
+    {
       id: "p-sih-mining",
       title: "SIH Smart Mining Safety & Rock Hazard AI",
       shortDesc: "Smart India Hackathon AI platform for real-time rock instability detection, hazard forecasting, and mine worker safety.",

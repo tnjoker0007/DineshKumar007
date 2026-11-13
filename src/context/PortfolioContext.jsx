@@ -9,10 +9,15 @@ const THEME_STORAGE_KEY = 'asma_portfolio_theme_v1';
 const ensureDataDefaults = (raw) => {
   if (!raw || typeof raw !== 'object') return defaultPortfolioData;
   
-  // Merge default projects so new projects always appear
-  const existingProjectIds = new Set((raw.projects || []).map(p => p.id));
-  const newDefaultProjects = defaultPortfolioData.projects.filter(p => !existingProjectIds.has(p.id));
-  const mergedProjects = [...(raw.projects || []), ...newDefaultProjects];
+  // Merge default projects so new projects always appear in preferred curated order
+  const rawProjects = Array.isArray(raw.projects) ? raw.projects : [];
+  const defaultIds = new Set(defaultPortfolioData.projects.map(p => p.id));
+  const customProjects = rawProjects.filter(p => !defaultIds.has(p.id));
+  const mergedDefaults = defaultPortfolioData.projects.map(dp => {
+    const userVersion = rawProjects.find(p => p.id === dp.id);
+    return userVersion ? { ...dp, ...userVersion } : dp;
+  });
+  const mergedProjects = [...mergedDefaults, ...customProjects];
 
   return {
     ...defaultPortfolioData,

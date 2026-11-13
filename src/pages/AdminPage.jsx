@@ -956,8 +956,9 @@ export const AdminPage = () => {
                   >
                     <option value="AI & Web Apps">AI & Web Apps</option>
                     <option value="Web App">Web App</option>
-                    <option value="UI/UX Design">UI/UX Design</option>
                     <option value="Mobile App">Mobile App</option>
+                    <option value="Hardware & EV">Hardware & EV</option>
+                    <option value="UI/UX Design">UI/UX Design</option>
                   </select>
                 </div>
                 <div className="form-group">

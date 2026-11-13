@@ -6,11 +6,20 @@ const REDIS_KEY = 'dinesh_portfolio_global_data_v1';
 
 const ensureServerDataDefaults = (raw) => {
   if (!raw || typeof raw !== 'object') return defaultPortfolioData;
+  const rawProjects = Array.isArray(raw.projects) ? raw.projects : [];
+  const defaultIds = new Set(defaultPortfolioData.projects.map(p => p.id));
+  const customProjects = rawProjects.filter(p => !defaultIds.has(p.id));
+  const mergedDefaults = defaultPortfolioData.projects.map(dp => {
+    const userVersion = rawProjects.find(p => p.id === dp.id);
+    return userVersion ? { ...dp, ...userVersion } : dp;
+  });
+  const mergedProjects = [...mergedDefaults, ...customProjects];
+
   return {
     ...defaultPortfolioData,
     ...raw,
     personalInfo: { ...defaultPortfolioData.personalInfo, ...(raw.personalInfo || {}) },
-    projects: Array.isArray(raw.projects) ? raw.projects : defaultPortfolioData.projects,
+    projects: mergedProjects.length > 0 ? mergedProjects : defaultPortfolioData.projects,
     certificates: Array.isArray(raw.certificates) ? raw.certificates : defaultPortfolioData.certificates,
     skills: Array.isArray(raw.skills) ? raw.skills : defaultPortfolioData.skills,
     experience: Array.isArray(raw.experience) ? raw.experience : defaultPortfolioData.experience,

@@ -8,11 +8,14 @@ export const Projects = () => {
   const projectList = Array.isArray(data?.projects) ? data.projects : [];
   const [activeCategory, setActiveCategory] = useState('All');
 
-  const categories = ['All', 'AI & Web Apps', 'Web App', 'UI/UX Design', 'Mobile App'];
+  const categories = ['All', 'AI & Web Apps', 'Web App', 'Mobile App', 'Hardware & EV', 'UI/UX Design'];
 
   const filteredProjects = activeCategory === 'All'
     ? projectList
-    : projectList.filter(p => p && p.category && p.category.toLowerCase().includes(activeCategory.toLowerCase()));
+    : projectList.filter(p => p && p.category && (
+        p.category.toLowerCase().includes(activeCategory.toLowerCase()) ||
+        activeCategory.toLowerCase().includes(p.category.toLowerCase())
+      ));
 
   // Helper to ensure tags are always an array even if stored as comma-separated string
   const ensureTagsArray = (tags) => {
