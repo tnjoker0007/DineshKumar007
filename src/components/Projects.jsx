@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Briefcase, ExternalLink, Github, X, ArrowUpRight, Layers } from 'lucide-react';
+import { Briefcase, ExternalLink, Github, X, ArrowUpRight, Layers, Lock } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 
 export const Projects = () => {
@@ -118,7 +118,7 @@ export const Projects = () => {
                       )}
                     </div>
 
-                    {/* External Links: Render ONLY when added in Admin CMS */}
+                    {/* External Links or Private Repo Badge */}
                     {(hasLive || hasGithub) && (
                       <div className="project-actions" onClick={(e) => e.stopPropagation()}>
                         {hasLive && (
@@ -133,7 +133,7 @@ export const Projects = () => {
                             <span className="link-btn-label">Live</span>
                           </a>
                         )}
-                        {hasGithub && (
+                        {hasGithub && !project.isPrivateRepo && (
                           <a 
                             href={project.githubUrl} 
                             target="_blank" 
@@ -144,6 +144,12 @@ export const Projects = () => {
                             <Github size={15} />
                             <span className="link-btn-label">GitHub</span>
                           </a>
+                        )}
+                        {project.isPrivateRepo && (
+                          <span className="private-repo-badge" title="Confidential Enterprise Repository">
+                            <Lock size={14} />
+                            <span>Private Repo</span>
+                          </span>
                         )}
                       </div>
                     )}
@@ -183,7 +189,7 @@ export const Projects = () => {
               </div>
 
               {/* Modal External Action Buttons */}
-              {(isValidUrl(selectedProject.liveUrl) || isValidUrl(selectedProject.githubUrl)) && (
+              {(isValidUrl(selectedProject.liveUrl) || isValidUrl(selectedProject.githubUrl) || selectedProject.isPrivateRepo) && (
                 <div className="modal-actions">
                   {isValidUrl(selectedProject.liveUrl) && (
                     <a 
@@ -196,7 +202,7 @@ export const Projects = () => {
                       <span>Visit Live Site</span>
                     </a>
                   )}
-                  {isValidUrl(selectedProject.githubUrl) && (
+                  {isValidUrl(selectedProject.githubUrl) && !selectedProject.isPrivateRepo && (
                     <a 
                       href={selectedProject.githubUrl} 
                       target="_blank" 
@@ -206,6 +212,12 @@ export const Projects = () => {
                       <Github size={16} />
                       <span>View Repository</span>
                     </a>
+                  )}
+                  {selectedProject.isPrivateRepo && (
+                    <span className="private-repo-badge modal-private-badge">
+                      <Lock size={15} />
+                      <span>Private Enterprise Repository (Confidential)</span>
+                    </span>
                   )}
                 </div>
               )}
@@ -444,6 +456,23 @@ export const Projects = () => {
           border-color: var(--accent-primary);
           background: var(--accent-soft);
           transform: translateY(-2px);
+        }
+        .private-repo-badge {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.42rem;
+          padding: 0.42rem 0.85rem;
+          border-radius: var(--radius-md);
+          background: rgba(251, 191, 36, 0.08);
+          border: 1px solid rgba(251, 191, 36, 0.32);
+          color: var(--accent-amber);
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          font-weight: 600;
+        }
+        .modal-private-badge {
+          padding: 0.54rem 1.05rem;
+          font-size: 0.82rem;
         }
 
         .modal-img-wrap {

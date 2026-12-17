@@ -144,6 +144,7 @@ export const defaultPortfolioData = {
       image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
       githubUrl: "https://github.com/tnjoker0007/Lti-portal2-frontend",
+      isPrivateRepo: true,
       featured: true
     },
     {
@@ -156,6 +157,7 @@ export const defaultPortfolioData = {
       image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
       githubUrl: "https://github.com/tnjoker0007/Lti-portal2-backend",
+      isPrivateRepo: true,
       featured: true
     },
     {
@@ -168,6 +170,7 @@ export const defaultPortfolioData = {
       image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
       githubUrl: "https://github.com/lti4webgit/lti_tech_platforms",
+      isPrivateRepo: true,
       featured: true
     },
     {
@@ -180,6 +183,7 @@ export const defaultPortfolioData = {
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
       githubUrl: "https://github.com/lti4webgit/asma-portfolio-frontend",
+      isPrivateRepo: true,
       featured: false
     },
     {
@@ -192,6 +196,7 @@ export const defaultPortfolioData = {
       image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
       githubUrl: "https://github.com/lti4webgit/asma-portfolio-backend",
+      isPrivateRepo: true,
       featured: false
     }
   ],
