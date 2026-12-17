@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Briefcase, ExternalLink, Github, Sparkles, X, ArrowUpRight } from 'lucide-react';
+import { Briefcase, ExternalLink, Github, X, ArrowUpRight, Layers } from 'lucide-react';
 import { ScrollReveal } from './ScrollReveal';
 
 export const Projects = () => {
@@ -59,81 +59,98 @@ export const Projects = () => {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="projects-grid grid-3">
+        {/* Projects Showcase Grid */}
+        <div className="projects-showcase-grid">
           {filteredProjects.map((project, idx) => {
             const hasLive = isValidUrl(project.liveUrl);
             const hasGithub = isValidUrl(project.githubUrl);
             const tags = ensureTagsArray(project.tags);
+            const isLeadCard = activeCategory === 'All' && idx === 0;
 
             return (
-              <ScrollReveal key={project.id} delay={(idx % 3) * 120} animation="pop-up">
+              <ScrollReveal
+                key={project.id}
+                delay={(idx % 3) * 100}
+                animation="pop-up"
+                className={isLeadCard ? 'lead-project-span' : ''}
+              >
                 <div 
-                  className="glass-card project-card"
+                  className={`glass-card project-card ${isLeadCard ? 'project-card-lead' : ''}`}
                   onClick={() => setSelectedProject(project)}
                 >
-                {/* Image Preview */}
-                <div className="project-image-box">
-                  <img src={project.image} alt={project.title} className="project-img" />
-                  <div className="project-overlay">
-                    <span className="btn-view-details">
-                      <span>View Case Details</span>
-                      <ArrowUpRight size={16} />
+                  {/* Image Preview */}
+                  <div className="project-image-box">
+                    <img src={project.image} alt={project.title} className="project-img" loading="lazy" />
+                    <div className="project-vignette" aria-hidden="true"></div>
+                    <div className="project-overlay">
+                      <span className="btn-view-details">
+                        <span>View Case Details</span>
+                        <ArrowUpRight size={16} />
+                      </span>
+                    </div>
+                    {project.featured && (
+                      <span className="badge-featured">Featured</span>
+                    )}
+                    <span className="project-index-pill">
+                      {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  {project.featured && (
-                    <span className="badge-featured">Featured</span>
-                  )}
-                </div>
 
-                {/* Card Body */}
-                <div className="project-body">
-                  <span className="project-category">{project.category}</span>
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-desc">{project.shortDesc}</p>
+                  {/* Card Body */}
+                  <div className="project-body">
+                    <div className="project-meta-top">
+                      <span className="project-category">
+                        <Layers size={12} />
+                        <span>{project.category}</span>
+                      </span>
+                    </div>
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="project-desc">{project.shortDesc}</p>
 
-                  {/* Tech Tags */}
-                  <div className="project-tags">
-                    {tags.slice(0, 4).map((tag, idx) => (
-                      <span key={idx} className="tag-item">{tag}</span>
-                    ))}
-                    {tags.length > 4 && (
-                      <span className="tag-item">+{tags.length - 4}</span>
-                    )}
-                  </div>
-
-                  {/* External Links: Render ONLY when added in Admin CMS */}
-                  {(hasLive || hasGithub) && (
-                    <div className="project-actions" onClick={(e) => e.stopPropagation()}>
-                      {hasLive && (
-                        <a 
-                          href={project.liveUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="link-icon-btn"
-                          title="Live Demo"
-                        >
-                          <ExternalLink size={16} />
-                        </a>
-                      )}
-                      {hasGithub && (
-                        <a 
-                          href={project.githubUrl} 
-                          target="_blank" 
-                          rel="noopener noreferrer" 
-                          className="link-icon-btn"
-                          title="Source Code"
-                        >
-                          <Github size={16} />
-                        </a>
+                    {/* Tech Tags */}
+                    <div className="project-tags">
+                      {tags.slice(0, isLeadCard ? 6 : 4).map((tag, tIdx) => (
+                        <span key={tIdx} className="tag-item">{tag}</span>
+                      ))}
+                      {tags.length > (isLeadCard ? 6 : 4) && (
+                        <span className="tag-item tag-more">+{tags.length - (isLeadCard ? 6 : 4)}</span>
                       )}
                     </div>
-                  )}
+
+                    {/* External Links: Render ONLY when added in Admin CMS */}
+                    {(hasLive || hasGithub) && (
+                      <div className="project-actions" onClick={(e) => e.stopPropagation()}>
+                        {hasLive && (
+                          <a 
+                            href={project.liveUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="link-icon-btn"
+                            title="Live Demo"
+                          >
+                            <ExternalLink size={15} />
+                            <span className="link-btn-label">Live</span>
+                          </a>
+                        )}
+                        {hasGithub && (
+                          <a 
+                            href={project.githubUrl} 
+                            target="_blank" 
+                            rel="noopener noreferrer" 
+                            className="link-icon-btn"
+                            title="Source Code"
+                          >
+                            <Github size={15} />
+                            <span className="link-btn-label">GitHub</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </ScrollReveal>
-          );
-        })}
+              </ScrollReveal>
+            );
+          })}
         </div>
       </div>
 
@@ -145,7 +162,10 @@ export const Projects = () => {
               <X size={20} />
             </button>
 
-            <img src={selectedProject.image} alt={selectedProject.title} className="modal-img" />
+            <div className="modal-img-wrap">
+              <img src={selectedProject.image} alt={selectedProject.title} className="modal-img" />
+              <div className="modal-img-fade" aria-hidden="true"></div>
+            </div>
 
             <div className="modal-body">
               <span className="badge badge-glow">{selectedProject.category}</span>
@@ -161,7 +181,7 @@ export const Projects = () => {
                 </div>
               </div>
 
-              {/* Modal External Action Buttons: Render ONLY when added in Admin CMS */}
+              {/* Modal External Action Buttons */}
               {(isValidUrl(selectedProject.liveUrl) || isValidUrl(selectedProject.githubUrl)) && (
                 <div className="modal-actions">
                   {isValidUrl(selectedProject.liveUrl) && (
@@ -195,40 +215,46 @@ export const Projects = () => {
 
       <style>{`
         .projects-section {
-          padding: 5rem 0;
+          padding: 5.5rem 0;
           position: relative;
         }
         .project-filters {
           display: flex;
           justify-content: center;
-          gap: 0.6rem;
+          gap: 0.55rem;
           flex-wrap: wrap;
-          margin-bottom: 2.5rem;
+          margin-bottom: 2.8rem;
         }
         .filter-btn {
-          padding: 0.55rem 1.2rem;
+          padding: 0.58rem 1.25rem;
           border-radius: var(--radius-full);
           background: var(--bg-card);
           border: 1px solid var(--glass-border);
           color: var(--text-muted);
-          font-family: var(--font-display);
+          font-family: var(--font-mono);
           font-weight: 600;
-          font-size: 0.88rem;
+          font-size: 0.8rem;
           cursor: pointer;
           transition: all var(--transition-fast);
         }
         .filter-btn:hover {
           color: var(--text-main);
-          border-color: var(--border-light);
+          border-color: var(--accent-primary);
+          transform: translateY(-2px);
         }
         .filter-btn.active {
           background: var(--gradient-btn);
-          color: var(--on-accent);
-          border-color: var(--accent-primary);
-          box-shadow: 0 4px 18px var(--accent-soft-border);
+          color: #ffffff;
+          border-color: transparent;
+          box-shadow: 0 6px 22px -4px rgba(0, 180, 255, 0.5), 0 0 14px -4px rgba(255, 46, 76, 0.35);
         }
-        .projects-grid {
-          gap: 2rem;
+        .projects-showcase-grid {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 1.85rem;
+        }
+        .lead-project-span {
+          grid-column: span 2;
         }
         .project-card {
           cursor: pointer;
@@ -236,31 +262,43 @@ export const Projects = () => {
           padding: 0;
           display: flex;
           flex-direction: column;
-          transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+          height: 100%;
         }
-        .project-card:hover {
-          transform: translateY(-6px);
-          box-shadow: var(--glass-shadow), 0 0 24px var(--accent-soft);
+        .project-card-lead {
+          display: grid;
+          grid-template-columns: 1.12fr 1fr;
+        }
+        .project-card-lead .project-image-box {
+          height: 100%;
+          min-height: 310px;
         }
         .project-image-box {
           position: relative;
           width: 100%;
-          height: 210px;
+          height: 225px;
           overflow: hidden;
+          background: #06080f;
         }
         .project-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          transition: transform var(--transition-slow);
+          transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
         }
         .project-card:hover .project-img {
-          transform: scale(1.05);
+          transform: scale(1.07);
+          filter: contrast(1.08) saturate(1.1);
+        }
+        .project-vignette {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(4, 5, 8, 0.1) 0%, rgba(4, 5, 8, 0.82) 100%);
+          pointer-events: none;
         }
         .project-overlay {
           position: absolute;
           inset: 0;
-          background: rgba(10, 15, 30, 0.6);
+          background: radial-gradient(circle at center, rgba(0, 180, 255, 0.18), rgba(4, 5, 8, 0.72));
           backdrop-filter: blur(4px);
           display: flex;
           align-items: center;
@@ -272,17 +310,19 @@ export const Projects = () => {
           opacity: 1;
         }
         .btn-view-details {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           gap: 0.5rem;
-          padding: 0.6rem 1.2rem;
+          padding: 0.65rem 1.3rem;
           border-radius: var(--radius-full);
-          background: rgba(255, 255, 255, 0.15);
-          backdrop-filter: blur(10px);
-          border: 1px solid rgba(255, 255, 255, 0.3);
+          background: rgba(10, 14, 24, 0.82);
+          backdrop-filter: blur(12px);
+          border: 1px solid var(--accent-soft-border);
           color: #ffffff;
+          font-family: var(--font-display);
           font-size: 0.85rem;
-          font-weight: 600;
+          font-weight: 700;
+          box-shadow: 0 0 24px rgba(0, 180, 255, 0.4);
         }
         .badge-featured {
           position: absolute;
@@ -290,101 +330,159 @@ export const Projects = () => {
           left: 1rem;
           padding: 0.28rem 0.78rem;
           border-radius: var(--radius-full);
-          background: var(--accent-primary);
-          color: var(--on-accent);
+          background: var(--gradient-btn);
+          color: #ffffff;
           font-family: var(--font-mono);
-          font-size: 0.72rem;
-          font-weight: 800;
+          font-size: 0.7rem;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.6px;
+          letter-spacing: 0.7px;
+          box-shadow: 0 4px 16px rgba(0, 180, 255, 0.45);
+          z-index: 3;
+        }
+        .project-index-pill {
+          position: absolute;
+          top: 1rem;
+          right: 1rem;
+          padding: 0.25rem 0.6rem;
+          border-radius: var(--radius-sm);
+          background: rgba(4, 5, 8, 0.75);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          color: rgba(248, 250, 252, 0.82);
+          font-family: var(--font-mono);
+          font-size: 0.7rem;
+          font-weight: 700;
+          z-index: 3;
         }
         .project-body {
-          padding: 1.5rem;
+          padding: 1.55rem;
           display: flex;
           flex-direction: column;
           flex-grow: 1;
+          position: relative;
+          z-index: 2;
+        }
+        .project-meta-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 0.5rem;
         }
         .project-category {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
           font-family: var(--font-mono);
-          font-size: 0.75rem;
+          font-size: 0.74rem;
           font-weight: 700;
           color: var(--accent-primary);
           text-transform: uppercase;
-          letter-spacing: 0.6px;
-          margin-bottom: 0.4rem;
+          letter-spacing: 0.06em;
         }
         .project-title {
-          font-size: 1.2rem;
+          font-size: 1.24rem;
           margin-bottom: 0.6rem;
           line-height: 1.3;
         }
+        .project-card-lead .project-title {
+          font-size: 1.48rem;
+        }
         .project-desc {
           color: var(--text-muted);
-          font-size: 0.88rem;
-          line-height: 1.5;
-          margin-bottom: 1.2rem;
+          font-size: 0.89rem;
+          line-height: 1.58;
+          margin-bottom: 1.25rem;
           display: -webkit-box;
-          -webkit-line-clamp: 2;
+          -webkit-line-clamp: 3;
           -webkit-box-orient: vertical;
           overflow: hidden;
         }
         .project-tags {
           display: flex;
           flex-wrap: wrap;
-          gap: 0.4rem;
+          gap: 0.42rem;
           margin-top: auto;
-          margin-bottom: 1rem;
+          margin-bottom: 1.1rem;
         }
         .tag-item {
-          padding: 0.2rem 0.6rem;
+          padding: 0.24rem 0.62rem;
           border-radius: 6px;
           background: var(--bg-input);
-          font-size: 0.75rem;
+          border: 1px solid var(--border-light);
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
           color: var(--text-muted);
+        }
+        .tag-more {
+          color: var(--accent-primary);
+          border-color: var(--accent-soft-border);
         }
         .project-actions {
           display: flex;
-          gap: 0.6rem;
+          gap: 0.65rem;
           padding-top: 1rem;
           border-top: 1px solid var(--border-light);
         }
         .link-icon-btn {
-          width: 36px;
-          height: 36px;
+          display: inline-flex;
+          align-items: center;
+          gap: 0.4rem;
+          padding: 0.42rem 0.85rem;
           border-radius: var(--radius-md);
           background: var(--bg-input);
           border: 1px solid var(--border-light);
           color: var(--text-muted);
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          font-family: var(--font-mono);
+          font-size: 0.76rem;
+          font-weight: 600;
+          text-decoration: none;
           transition: all var(--transition-fast);
         }
         .link-icon-btn:hover {
           color: var(--accent-primary);
           border-color: var(--accent-primary);
           background: var(--accent-soft);
+          transform: translateY(-2px);
         }
 
+        .modal-img-wrap {
+          position: relative;
+          width: 100%;
+          border-radius: var(--radius-md);
+          overflow: hidden;
+          margin-bottom: 1.4rem;
+        }
         .modal-img {
           width: 100%;
           height: 260px;
           object-fit: cover;
+          display: block;
+        }
+        .modal-img-fade {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, transparent 50%, rgba(9, 12, 20, 0.75) 100%);
+          pointer-events: none;
+        }
+        .modal-title {
+          font-size: 1.55rem;
+          margin-top: 0.75rem;
         }
         .modal-desc {
           color: var(--text-muted);
-          line-height: 1.6;
+          line-height: 1.65;
           margin: 1rem 0;
         }
         .modal-tags {
           margin: 1.5rem 0;
         }
         .tags-heading {
-          font-size: 0.85rem;
+          font-size: 0.82rem;
+          font-family: var(--font-mono);
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 0.6px;
           color: var(--text-dim);
-          margin-bottom: 0.6rem;
+          margin-bottom: 0.65rem;
         }
         .tags-flex {
           display: flex;
@@ -392,11 +490,11 @@ export const Projects = () => {
           gap: 0.5rem;
         }
         .modal-tag {
-          padding: 0.3rem 0.75rem;
+          padding: 0.32rem 0.78rem;
           border-radius: var(--radius-sm);
           background: var(--bg-input);
           color: var(--accent-primary);
-          border: 1px solid var(--border-light);
+          border: 1px solid var(--accent-soft-border);
           font-family: var(--font-mono);
           font-size: 0.8rem;
           font-weight: 600;
@@ -405,6 +503,30 @@ export const Projects = () => {
           display: flex;
           gap: 1rem;
           margin-top: 1.5rem;
+          flex-wrap: wrap;
+        }
+
+        @media (max-width: 1100px) {
+          .projects-showcase-grid {
+            grid-template-columns: repeat(2, 1fr);
+          }
+          .lead-project-span {
+            grid-column: span 2;
+          }
+        }
+        @media (max-width: 768px) {
+          .projects-showcase-grid {
+            grid-template-columns: 1fr;
+          }
+          .lead-project-span {
+            grid-column: span 1;
+          }
+          .project-card-lead {
+            grid-template-columns: 1fr;
+          }
+          .project-card-lead .project-image-box {
+            min-height: 220px;
+          }
         }
       `}</style>
     </section>

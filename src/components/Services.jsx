@@ -25,7 +25,10 @@ export const Services = () => {
             <ScrollReveal key={srv.id} delay={idx * 120} animation="pop-up">
               <div className="glass-card service-card">
                 <div className="service-header">
-                  <span className="price-tag">From {srv.startingPrice}</span>
+                  <div className="service-top-bar">
+                    <span className="price-tag">From {srv.startingPrice}</span>
+                    <span className="service-num">0{idx + 1}</span>
+                  </div>
                   <h3 className="service-title">{srv.title}</h3>
                   <p className="service-desc">{srv.description}</p>
                 </div>
@@ -58,45 +61,65 @@ export const Services = () => {
 
       <style>{`
         .services-section {
-          padding: 5rem 0;
+          padding: 5.5rem 0;
           position: relative;
         }
         .services-grid {
-          gap: 1.8rem;
+          gap: 1.85rem;
         }
         .service-card {
           padding: 2rem;
           display: flex;
           flex-direction: column;
           gap: 1.5rem;
+          height: 100%;
+        }
+        .service-top-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 0.45rem;
         }
         .price-tag {
           font-family: var(--font-mono);
-          font-size: 0.82rem;
+          font-size: 0.78rem;
           font-weight: 700;
-          color: var(--accent-secondary);
+          color: var(--accent-primary);
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 0.06em;
+          padding: 0.25rem 0.68rem;
+          border-radius: var(--radius-full);
+          background: var(--accent-soft);
+          border: 1px solid var(--accent-soft-border);
+        }
+        .service-num {
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          font-weight: 700;
+          color: var(--accent-red);
         }
         .service-title {
           font-size: 1.35rem;
-          font-weight: 800;
-          margin: 0.3rem 0 0.5rem;
+          font-weight: 700;
+          margin: 0.45rem 0 0.55rem;
         }
         .service-desc {
           color: var(--text-muted);
           font-size: 0.92rem;
-          line-height: 1.6;
+          line-height: 1.62;
         }
         .deliverables-box {
           display: flex;
           flex-direction: column;
-          gap: 0.6rem;
+          gap: 0.65rem;
           padding-top: 1rem;
           border-top: 1px solid var(--border-light);
         }
         .deliv-title {
-          font-size: 0.85rem;
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
           font-weight: 700;
           color: var(--text-main);
         }
@@ -104,17 +127,18 @@ export const Services = () => {
           list-style: none;
           display: flex;
           flex-direction: column;
-          gap: 0.5rem;
+          gap: 0.55rem;
         }
         .deliv-item {
           display: flex;
-          align-items: center;
+          align-items: flex-start;
           gap: 0.6rem;
           font-size: 0.88rem;
           color: var(--text-muted);
         }
         .deliv-icon {
-          color: var(--accent-emerald);
+          color: var(--accent-primary);
+          margin-top: 2px;
           flex-shrink: 0;
         }
       `}</style>

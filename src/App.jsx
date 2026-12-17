@@ -51,15 +51,21 @@ const MainContent = () => {
 
       <Navbar />
 
-      <main className="main-content">
+      <main className="main-content page-transition-stage" key={currentPage}>
         {currentPage === 'home' && (
           <>
             <Hero />
+            <div className="section-divider" aria-hidden="true"></div>
             <About />
+            <div className="section-divider" aria-hidden="true"></div>
             <Skills />
+            <div className="section-divider" aria-hidden="true"></div>
             <Projects />
+            <div className="section-divider" aria-hidden="true"></div>
             <Experience />
+            <div className="section-divider" aria-hidden="true"></div>
             <Services />
+            <div className="section-divider" aria-hidden="true"></div>
             <Testimonials />
           </>
         )}

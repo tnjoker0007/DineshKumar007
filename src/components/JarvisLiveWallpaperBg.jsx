@@ -35,17 +35,17 @@ export const JarvisLiveWallpaperBg = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%) scale(1.75);
-          filter: sepia(0.25) hue-rotate(38deg) contrast(115%) brightness(1.08) drop-shadow(0 0 25px rgba(212, 255, 0, 0.32));
+          filter: contrast(118%) brightness(1.05) drop-shadow(0 0 28px rgba(0, 180, 255, 0.42));
           transition: filter 0.4s ease;
         }
 
-        /* Light Theme Adaptation: Warm Architectural Blueprint HUD */
+        /* Light Theme Adaptation: Electric Blue & Crimson Blueprint HUD */
         [data-theme="light"] .jarvis-live-wallpaper-container {
           mix-blend-mode: multiply;
-          opacity: 0.42;
+          opacity: 0.45;
         }
         [data-theme="light"] .jarvis-video-element {
-          filter: invert(0.92) sepia(0.4) hue-rotate(-15deg) contrast(140%) drop-shadow(0 0 18px rgba(255, 77, 0, 0.28));
+          filter: invert(0.92) hue-rotate(195deg) contrast(145%) drop-shadow(0 0 20px rgba(2, 132, 199, 0.35));
         }
 
         @media (max-width: 768px) {

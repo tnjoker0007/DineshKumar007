@@ -96,11 +96,11 @@ export const CustomCursor = () => {
           left: -4px;
           width: 8px;
           height: 8px;
-          background: var(--accent-primary);
-          border-radius: 2px;
+          background: #00b4ff;
+          border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 12px var(--accent-primary);
-          transition: width 0.2s, height 0.2s, background-color 0.2s, transform 0.2s;
+          box-shadow: 0 0 14px #00b4ff, 0 0 28px rgba(0, 180, 255, 0.45);
+          transition: width 0.2s, height 0.2s, background-color 0.2s;
           will-change: transform;
         }
         .cursor-dot.hovered {
@@ -108,8 +108,8 @@ export const CustomCursor = () => {
           height: 12px;
           top: -6px;
           left: -6px;
-          background: var(--accent-tertiary);
-          box-shadow: 0 0 18px var(--accent-tertiary);
+          background: #ff2e4c;
+          box-shadow: 0 0 18px #ff2e4c, 0 0 32px rgba(255, 46, 76, 0.5);
         }
         .cursor-ring {
           position: fixed;
@@ -117,10 +117,10 @@ export const CustomCursor = () => {
           left: -18px;
           width: 36px;
           height: 36px;
-          border: 1.5px solid var(--accent-soft-border);
+          border: 1.5px solid rgba(0, 180, 255, 0.65);
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 18px var(--accent-soft);
+          box-shadow: 0 0 20px rgba(0, 180, 255, 0.28);
           transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s;
           will-change: transform;
         }
@@ -129,13 +129,13 @@ export const CustomCursor = () => {
           left: -26px;
           width: 52px;
           height: 52px;
-          border-color: var(--accent-primary);
-          background: var(--accent-soft);
-          box-shadow: 0 0 28px var(--accent-soft);
+          border-color: #ff2e4c;
+          background: rgba(255, 46, 76, 0.08);
+          box-shadow: 0 0 28px rgba(255, 46, 76, 0.4);
         }
         .cursor-ring.clicked {
-          transform: scale(0.85);
-          border-color: var(--accent-secondary);
+          transform: scale(0.84);
+          border-color: #38bdf8;
         }
       `}</style>
     </div>

@@ -7,6 +7,11 @@ export const ScrollReveal = ({ children, delay = 0, animation = 'pop-up', classN
     const node = ref.current;
     if (!node) return;
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      node.classList.add('reveal-active');
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

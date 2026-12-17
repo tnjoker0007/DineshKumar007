@@ -6,11 +6,9 @@ import {
   Database, 
   Palette, 
   Wrench, 
-  Terminal, 
   Sparkles,
   Shield,
   Users,
-  Video,
   Cpu,
   Layers
 } from 'lucide-react';
@@ -79,22 +77,23 @@ export const Skills = () => {
         </div>
 
         {/* Skills Grid */}
-        <div className="skills-grid grid-3">
+        <div className="skills-grid">
           {filteredSkills.map((skill, index) => {
             const Icon = getCategoryIcon(skill.category);
             return (
-              <ScrollReveal key={index} delay={(index % 3) * 100} animation="pop-up">
+              <ScrollReveal key={index} delay={(index % 3) * 90} animation="pop-up">
                 <div className="glass-card skill-card animate-fade">
                   <div className="skill-info">
                     <div className="skill-title-group">
                       <div className="skill-icon">
                         <Icon size={20} />
                       </div>
-                      <div>
+                      <div className="skill-text-wrap">
                         <span className="skill-name">{skill.name}</span>
                         <span className="skill-cat-tag">{skill.category || 'Others'}</span>
                       </div>
                     </div>
+                    <span className="skill-node-dot" aria-hidden="true"></span>
                   </div>
                 </div>
               </ScrollReveal>
@@ -105,25 +104,25 @@ export const Skills = () => {
 
       <style>{`
         .skills-section {
-          padding: 5rem 0;
+          padding: 5.5rem 0;
           position: relative;
         }
         .category-tabs {
           display: flex;
           justify-content: center;
           flex-wrap: wrap;
-          gap: 0.6rem;
-          margin-bottom: 2.5rem;
+          gap: 0.55rem;
+          margin-bottom: 2.6rem;
         }
         .cat-tab-btn {
-          padding: 0.55rem 1.3rem;
+          padding: 0.55rem 1.25rem;
           border-radius: var(--radius-full);
           background: var(--bg-card);
           border: 1px solid var(--glass-border);
           color: var(--text-muted);
-          font-family: var(--font-display);
+          font-family: var(--font-mono);
           font-weight: 600;
-          font-size: 0.88rem;
+          font-size: 0.8rem;
           cursor: pointer;
           transition: all var(--transition-fast);
         }
@@ -134,41 +133,38 @@ export const Skills = () => {
         }
         .cat-tab-btn.active {
           background: var(--gradient-btn);
-          color: var(--on-accent);
+          color: #ffffff;
           border-color: transparent;
-          box-shadow: 0 4px 18px var(--accent-soft-border);
+          box-shadow: 0 6px 20px -4px rgba(0, 180, 255, 0.48), 0 0 12px -4px rgba(255, 46, 76, 0.35);
         }
-        .grid-3 {
+        .skills-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-          gap: 1.2rem;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 1.25rem;
         }
         .skill-card {
-          padding: 1.2rem 1.4rem;
+          padding: 1.25rem 1.4rem;
           display: flex;
           align-items: center;
-          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .skill-card:hover {
-          transform: translateY(-4px);
-          border-color: var(--accent-primary);
-          box-shadow: 0 10px 25px var(--accent-soft);
+          height: 100%;
         }
         .skill-info {
           display: flex;
           align-items: center;
+          justify-content: space-between;
+          gap: 0.8rem;
           width: 100%;
         }
         .skill-title-group {
           display: flex;
           align-items: center;
-          gap: 0.9rem;
+          gap: 0.95rem;
         }
         .skill-icon {
-          width: 42px;
-          height: 42px;
+          width: 44px;
+          height: 44px;
           border-radius: 12px;
-          background: var(--accent-soft);
+          background: linear-gradient(135deg, var(--accent-soft), var(--accent-red-soft));
           border: 1px solid var(--accent-soft-border);
           color: var(--accent-primary);
           display: flex;
@@ -177,16 +173,31 @@ export const Skills = () => {
           flex-shrink: 0;
         }
         .skill-name {
+          font-family: var(--font-display);
           font-weight: 700;
           font-size: 1rem;
           display: block;
           color: var(--text-main);
         }
         .skill-cat-tag {
-          font-size: 0.78rem;
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
           color: var(--text-muted);
           display: block;
-          margin-top: 0.1rem;
+          margin-top: 0.15rem;
+        }
+        .skill-node-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent-primary);
+          box-shadow: 0 0 10px var(--accent-primary);
+          flex-shrink: 0;
+          transition: background var(--transition-fast), box-shadow var(--transition-fast);
+        }
+        .skill-card:hover .skill-node-dot {
+          background: var(--accent-red);
+          box-shadow: 0 0 12px var(--accent-red);
         }
       `}</style>
     </section>

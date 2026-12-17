@@ -444,9 +444,36 @@ export const CertificatesPage = () => {
           letter-spacing: 0.5px;
         }
 
+        .modal-tag {
+          padding: 0.32rem 0.78rem;
+          border-radius: var(--radius-sm);
+          background: var(--bg-input);
+          color: var(--accent-primary);
+          border: 1px solid var(--accent-soft-border);
+          font-family: var(--font-mono);
+          font-size: 0.8rem;
+          font-weight: 600;
+        }
+        .tags-heading {
+          font-size: 0.82rem;
+          font-family: var(--font-mono);
+          text-transform: uppercase;
+          letter-spacing: 0.6px;
+          color: var(--text-dim);
+          margin-bottom: 0.65rem;
+        }
+        .tags-flex {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+        .modal-title {
+          font-size: 1.45rem;
+          margin-top: 0.75rem;
+        }
         .modal-cert-viewer {
           width: 100%;
-          background: #090d16;
+          background: #06080f;
           border-bottom: 1px solid var(--border-light);
           overflow: hidden;
         }
@@ -460,7 +487,7 @@ export const CertificatesPage = () => {
           display: flex;
           justify-content: center;
           align-items: center;
-          background: #0b1120;
+          background: #070a12;
           min-height: 280px;
           max-height: 480px;
           overflow-y: auto;

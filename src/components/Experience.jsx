@@ -22,140 +22,166 @@ export const Experience = () => {
 
         <div className="timeline-container">
           {experience.map((item, idx) => (
-            <ScrollReveal key={item.id || idx} delay={idx * 160} animation={idx % 2 === 0 ? "slide-left" : "slide-right"}>
+            <ScrollReveal key={item.id || idx} delay={idx * 150} animation={idx % 2 === 0 ? "slide-left" : "slide-right"}>
               <div className="timeline-item">
                 <div className="timeline-dot"></div>
 
                 <div className="glass-card timeline-card">
-                <div className="timeline-meta">
-                  <span className="timeline-role">{item.role}</span>
-                  <span className="timeline-company">@ {item.company}</span>
+                  <div className="timeline-meta">
+                    <span className="timeline-role">{item.role}</span>
+                    <span className="timeline-company">@ {item.company}</span>
+                  </div>
+
+                  <div className="timeline-submeta">
+                    <div className="submeta-badge">
+                      <Calendar size={13} />
+                      <span>{item.period}</span>
+                    </div>
+                    <div className="submeta-badge">
+                      <MapPin size={13} />
+                      <span>{item.location}</span>
+                    </div>
+                  </div>
+
+                  <p className="timeline-desc">{item.description}</p>
+
+                  {item.achievements && item.achievements.length > 0 && (
+                    <div className="achievements-box">
+                      <h4 className="achieve-title">Key Highlights:</h4>
+                      <ul className="achieve-list">
+                        {item.achievements.map((ach, aIdx) => (
+                          <li key={aIdx} className="achieve-item">
+                            <CheckCircle2 size={15} className="achieve-icon" />
+                            <span>{ach}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
-
-                <div className="timeline-submeta">
-                  <div className="submeta-badge">
-                    <Calendar size={13} />
-                    <span>{item.period}</span>
-                  </div>
-                  <div className="submeta-badge">
-                    <MapPin size={13} />
-                    <span>{item.location}</span>
-                  </div>
-                </div>
-
-                <p className="timeline-desc">{item.description}</p>
-
-                {item.achievements && item.achievements.length > 0 && (
-                  <div className="achievements-box">
-                    <h4 className="achieve-title">Key Highlights:</h4>
-                    <ul className="achieve-list">
-                      {item.achievements.map((ach, aIdx) => (
-                        <li key={aIdx} className="achieve-item">
-                          <CheckCircle2 size={15} className="achieve-icon" />
-                          <span>{ach}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
               </div>
-            </div>
-          </ScrollReveal>
-        ))}
+            </ScrollReveal>
+          ))}
         </div>
       </div>
 
       <style>{`
         .experience-section {
-          padding: 5rem 0;
+          padding: 5.5rem 0;
           position: relative;
         }
         .timeline-container {
           position: relative;
-          max-width: 850px;
+          max-width: 880px;
           margin: 3rem auto 0;
-          padding-left: 2rem;
-          border-left: 2px solid var(--border-glow);
+          padding-left: 2.2rem;
+        }
+        .timeline-container::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 8px;
+          bottom: 8px;
+          width: 2px;
+          background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-red) 100%);
+          box-shadow: 0 0 14px rgba(0, 180, 255, 0.45);
         }
         .timeline-item {
           position: relative;
-          margin-bottom: 2.5rem;
+          margin-bottom: 2.4rem;
         }
         .timeline-item:last-child {
           margin-bottom: 0;
         }
         .timeline-dot {
           position: absolute;
-          left: -2.4rem;
-          top: 24px;
-          width: 14px;
-          height: 14px;
+          left: -2.62rem;
+          top: 26px;
+          width: 15px;
+          height: 15px;
           border-radius: 50%;
-          background: var(--accent-primary);
-          box-shadow: 0 0 12px var(--accent-primary);
+          background: var(--bg-primary);
+          border: 3px solid var(--accent-primary);
+          box-shadow: 0 0 16px var(--accent-primary);
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+          border-color: var(--accent-red);
+          box-shadow: 0 0 16px var(--accent-red);
         }
         .timeline-card {
-          padding: 1.8rem;
+          padding: 1.9rem;
           display: flex;
           flex-direction: column;
-          gap: 0.8rem;
+          gap: 0.85rem;
         }
         .timeline-meta {
           display: flex;
           align-items: baseline;
-          gap: 0.6rem;
+          gap: 0.65rem;
           flex-wrap: wrap;
         }
         .timeline-role {
-          font-size: 1.25rem;
-          font-weight: 800;
+          font-family: var(--font-display);
+          font-size: 1.3rem;
+          font-weight: 700;
         }
         .timeline-company {
-          font-size: 1.05rem;
-          font-weight: 600;
-          color: var(--accent-secondary);
+          font-family: var(--font-mono);
+          font-size: 0.96rem;
+          font-weight: 700;
+          color: var(--accent-primary);
         }
         .timeline-submeta {
           display: flex;
-          gap: 1rem;
+          flex-wrap: wrap;
+          gap: 0.85rem;
         }
         .submeta-badge {
-          display: flex;
+          display: inline-flex;
           align-items: center;
           gap: 0.35rem;
-          font-size: 0.82rem;
+          padding: 0.28rem 0.7rem;
+          border-radius: var(--radius-full);
+          background: var(--bg-input);
+          border: 1px solid var(--border-light);
+          font-family: var(--font-mono);
+          font-size: 0.76rem;
           color: var(--text-muted);
         }
         .timeline-desc {
           color: var(--text-muted);
-          line-height: 1.6;
+          line-height: 1.65;
           font-size: 0.95rem;
         }
         .achievements-box {
-          margin-top: 0.5rem;
-          padding-top: 0.8rem;
+          margin-top: 0.45rem;
+          padding-top: 0.9rem;
           border-top: 1px solid var(--border-light);
         }
         .achieve-title {
-          font-size: 0.85rem;
+          font-family: var(--font-mono);
+          font-size: 0.78rem;
+          text-transform: uppercase;
+          letter-spacing: 0.06em;
           color: var(--text-main);
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.55rem;
         }
         .achieve-list {
           list-style: none;
           display: flex;
           flex-direction: column;
-          gap: 0.4rem;
+          gap: 0.48rem;
         }
         .achieve-item {
           display: flex;
-          align-items: center;
-          gap: 0.5rem;
+          align-items: flex-start;
+          gap: 0.55rem;
           font-size: 0.88rem;
           color: var(--text-muted);
         }
         .achieve-icon {
-          color: var(--accent-emerald);
+          color: var(--accent-primary);
+          margin-top: 2px;
           flex-shrink: 0;
         }
       `}</style>

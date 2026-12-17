@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { 
   Sparkles, 
   Home, 
-  User, 
   Briefcase, 
   Award, 
   Send, 
@@ -19,6 +18,8 @@ import {
 export const Navbar = () => {
   const { currentPage, setCurrentPage, theme, toggleTheme, data } = usePortfolio();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
 
   const navItems = [
     { id: 'home', label: 'Home', icon: Home },
@@ -29,17 +30,42 @@ export const Navbar = () => {
     { id: 'admin', label: 'Admin CMS', icon: Settings }
   ];
 
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      if (currentPage !== 'home') return;
+
+      const projectsEl = document.getElementById('projects-section');
+      const servicesEl = document.getElementById('services-section');
+      const y = window.scrollY + 220;
+
+      if (servicesEl && y >= servicesEl.offsetTop) {
+        setActiveSection('services');
+      } else if (projectsEl && y >= projectsEl.offsetTop) {
+        setActiveSection('projects');
+      } else {
+        setActiveSection('home');
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [currentPage]);
+
   const handleNavClick = (item) => {
     if (item.id === 'home' || item.id === 'certificates' || item.id === 'hire' || item.id === 'admin') {
       setCurrentPage(item.id);
+      setActiveSection(item.id);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } else if (item.sectionId) {
+      setActiveSection(item.id);
       if (currentPage !== 'home') {
         setCurrentPage('home');
         setTimeout(() => {
           const el = document.getElementById(item.sectionId);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
+        }, 120);
       } else {
         const el = document.getElementById(item.sectionId);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -49,15 +75,15 @@ export const Navbar = () => {
   };
 
   return (
-    <header className="navbar-header">
+    <header className={`navbar-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container navbar-container">
         {/* Brand Logo */}
         <div 
           className="brand-logo" 
-          onClick={() => { setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+          onClick={() => { setCurrentPage('home'); setActiveSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         >
           <div className="logo-badge">
-            <Sparkles size={20} className="logo-sparkle" />
+            <Sparkles size={19} className="logo-sparkle" />
           </div>
           <span className="logo-text">
             {data.personalInfo.name.split(' ')[0]}<span className="text-gradient">.dev</span>
@@ -65,17 +91,19 @@ export const Navbar = () => {
         </div>
 
         {/* Desktop Navigation */}
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Main Navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = currentPage === item.id;
+            const isActive = currentPage === 'home'
+              ? activeSection === item.id
+              : currentPage === item.id;
             return (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item)}
                 className={`nav-link ${isActive ? 'active' : ''} ${item.isSpecial ? 'nav-btn-hire' : ''}`}
               >
-                <Icon size={16} />
+                <Icon size={15} />
                 <span>{item.label}</span>
               </button>
             );
@@ -89,10 +117,9 @@ export const Navbar = () => {
             download="Dinesh_Kumar_E_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn-secondary btn-sm"
-            style={{ textDecoration: 'none', gap: '0.4rem', fontSize: '0.85rem' }}
+            className="btn btn-secondary btn-sm nav-resume-btn"
           >
-            <Download size={15} />
+            <Download size={14} />
             <span>Resume</span>
           </a>
 
@@ -102,7 +129,7 @@ export const Navbar = () => {
             title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
             aria-label="Toggle Theme"
           >
-            {theme === 'dark' ? <Sun size={18} className="theme-icon-sun" /> : <Moon size={18} className="theme-icon-moon" />}
+            {theme === 'dark' ? <Sun size={17} className="theme-icon-sun" /> : <Moon size={17} className="theme-icon-moon" />}
           </button>
 
           <button 
@@ -120,7 +147,9 @@ export const Navbar = () => {
         <div className="mobile-drawer glass-card">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = currentPage === item.id;
+            const isActive = currentPage === 'home'
+              ? activeSection === item.id
+              : currentPage === item.id;
             return (
               <button
                 key={item.id}
@@ -140,11 +169,24 @@ export const Navbar = () => {
           position: sticky;
           top: 0;
           z-index: 100;
-          background: var(--glass-bg);
-          backdrop-filter: blur(20px);
-          -webkit-backdrop-filter: blur(20px);
-          border-bottom: 1px solid var(--glass-border);
+          background: rgba(5, 7, 12, 0.55);
+          backdrop-filter: blur(18px) saturate(160%);
+          -webkit-backdrop-filter: blur(18px) saturate(160%);
+          border-bottom: 1px solid rgba(255, 255, 255, 0.08);
           transition: all var(--transition-normal);
+        }
+        [data-theme="light"] .navbar-header {
+          background: rgba(244, 247, 251, 0.78);
+          border-bottom-color: var(--border-light);
+        }
+        .navbar-header.is-scrolled {
+          background: rgba(5, 7, 12, 0.88);
+          border-bottom-color: var(--accent-soft-border);
+          box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+        }
+        [data-theme="light"] .navbar-header.is-scrolled {
+          background: rgba(255, 255, 255, 0.94);
+          box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
         }
         .navbar-container {
           display: flex;
@@ -155,7 +197,7 @@ export const Navbar = () => {
         .brand-logo {
           display: flex;
           align-items: center;
-          gap: 0.7rem;
+          gap: 0.75rem;
           cursor: pointer;
         }
         .logo-badge {
@@ -166,8 +208,8 @@ export const Navbar = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--on-accent);
-          box-shadow: 0 4px 16px var(--accent-soft-border);
+          color: #fff;
+          box-shadow: 0 4px 18px rgba(0, 180, 255, 0.42);
         }
         .logo-sparkle {
           animation: float 3s ease-in-out infinite;
@@ -175,51 +217,60 @@ export const Navbar = () => {
         .logo-text {
           font-family: var(--font-display);
           font-size: 1.35rem;
-          font-weight: 800;
-          letter-spacing: -0.5px;
+          font-weight: 700;
+          letter-spacing: -0.03em;
         }
         .desktop-nav {
           display: flex;
           align-items: center;
-          gap: 0.5rem;
+          gap: 0.35rem;
+          padding: 0.32rem;
+          border-radius: var(--radius-full);
+          background: rgba(255, 255, 255, 0.03);
+          border: 1px solid var(--border-light);
         }
         .nav-link {
+          position: relative;
           display: flex;
           align-items: center;
-          gap: 0.5rem;
-          padding: 0.55rem 1rem;
+          gap: 0.45rem;
+          padding: 0.5rem 0.95rem;
           border-radius: var(--radius-full);
           background: transparent;
           border: none;
           color: var(--text-muted);
           font-family: var(--font-display);
-          font-size: 0.92rem;
+          font-size: 0.88rem;
           font-weight: 600;
           cursor: pointer;
           transition: all var(--transition-fast);
         }
         .nav-link:hover {
           color: var(--text-main);
-          background: var(--bg-card-hover);
+          background: rgba(255, 255, 255, 0.06);
         }
         .nav-link.active {
           color: var(--accent-primary);
           background: var(--accent-soft);
+          box-shadow: inset 0 0 0 1px var(--accent-soft-border);
         }
         .nav-btn-hire {
           background: var(--gradient-btn);
-          color: var(--on-accent) !important;
-          box-shadow: 0 4px 16px var(--accent-soft-border);
-          padding: 0.55rem 1.2rem;
+          color: #ffffff !important;
+          box-shadow: 0 4px 18px rgba(0, 180, 255, 0.35);
+          padding: 0.5rem 1.15rem;
         }
         .nav-btn-hire:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 22px var(--border-glow);
+          box-shadow: 0 8px 24px rgba(0, 180, 255, 0.55), 0 0 18px rgba(255, 46, 76, 0.35);
         }
         .navbar-controls {
           display: flex;
           align-items: center;
-          gap: 0.8rem;
+          gap: 0.75rem;
+        }
+        .nav-resume-btn {
+          border-radius: var(--radius-full);
         }
         .btn-theme-toggle {
           width: 40px;
@@ -248,20 +299,20 @@ export const Navbar = () => {
         }
         .mobile-drawer {
           position: absolute;
-          top: 80px;
+          top: 82px;
           left: 1rem;
           right: 1rem;
           padding: 1rem;
           display: flex;
           flex-direction: column;
           gap: 0.5rem;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+          box-shadow: 0 20px 45px rgba(0,0,0,0.65);
         }
         .mobile-nav-link {
           display: flex;
           align-items: center;
           gap: 0.8rem;
-          padding: 0.8rem 1rem;
+          padding: 0.85rem 1rem;
           border-radius: var(--radius-md);
           background: transparent;
           border: none;
@@ -278,10 +329,10 @@ export const Navbar = () => {
         }
         .mobile-btn-hire {
           background: var(--gradient-btn);
-          color: var(--on-accent);
+          color: #ffffff;
           justify-content: center;
         }
-        @media (max-width: 900px) {
+        @media (max-width: 960px) {
           .desktop-nav { display: none; }
           .mobile-menu-btn { display: flex; }
         }

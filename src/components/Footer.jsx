@@ -75,9 +75,14 @@ export const Footer = () => {
 
       <style>{`
         .footer-section {
-          padding: 4rem 0 2rem;
-          background: var(--bg-secondary);
+          padding: 4.5rem 0 2.2rem;
+          background: linear-gradient(180deg, rgba(6, 8, 14, 0.92) 0%, #030407 100%);
           border-top: 1px solid var(--glass-border);
+          position: relative;
+          z-index: 2;
+        }
+        [data-theme="light"] .footer-section {
+          background: var(--bg-secondary);
         }
         .footer-grid {
           display: grid;
