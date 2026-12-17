@@ -222,10 +222,10 @@ export const Projects = () => {
           border-color: var(--border-light);
         }
         .filter-btn.active {
-          background: var(--accent-blue);
-          color: #ffffff;
-          border-color: var(--accent-blue);
-          box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+          background: var(--gradient-btn);
+          color: var(--on-accent);
+          border-color: var(--accent-primary);
+          box-shadow: 0 4px 18px var(--accent-soft-border);
         }
         .projects-grid {
           gap: 2rem;
@@ -240,7 +240,7 @@ export const Projects = () => {
         }
         .project-card:hover {
           transform: translateY(-6px);
-          box-shadow: var(--shadow-xl), 0 0 20px rgba(59, 130, 246, 0.15);
+          box-shadow: var(--glass-shadow), 0 0 24px var(--accent-soft);
         }
         .project-image-box {
           position: relative;
@@ -288,15 +288,15 @@ export const Projects = () => {
           position: absolute;
           top: 1rem;
           left: 1rem;
-          padding: 0.25rem 0.75rem;
+          padding: 0.28rem 0.78rem;
           border-radius: var(--radius-full);
-          background: rgba(16, 185, 129, 0.9);
-          backdrop-filter: blur(4px);
-          color: #ffffff;
-          font-size: 0.75rem;
-          font-weight: 700;
+          background: var(--accent-primary);
+          color: var(--on-accent);
+          font-family: var(--font-mono);
+          font-size: 0.72rem;
+          font-weight: 800;
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 0.6px;
         }
         .project-body {
           padding: 1.5rem;
@@ -305,11 +305,12 @@ export const Projects = () => {
           flex-grow: 1;
         }
         .project-category {
-          font-size: 0.78rem;
-          font-weight: 600;
-          color: var(--accent-blue);
+          font-family: var(--font-mono);
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: var(--accent-primary);
           text-transform: uppercase;
-          letter-spacing: 0.5px;
+          letter-spacing: 0.6px;
           margin-bottom: 0.4rem;
         }
         .project-title {
@@ -360,9 +361,9 @@ export const Projects = () => {
           transition: all var(--transition-fast);
         }
         .link-icon-btn:hover {
-          color: var(--accent-blue);
-          border-color: var(--accent-blue);
-          background: rgba(59, 130, 246, 0.1);
+          color: var(--accent-primary);
+          border-color: var(--accent-primary);
+          background: var(--accent-soft);
         }
 
         .modal-img {
@@ -394,9 +395,11 @@ export const Projects = () => {
           padding: 0.3rem 0.75rem;
           border-radius: var(--radius-sm);
           background: var(--bg-input);
-          color: var(--accent-blue);
-          font-size: 0.82rem;
-          font-weight: 500;
+          color: var(--accent-primary);
+          border: 1px solid var(--border-light);
+          font-family: var(--font-mono);
+          font-size: 0.8rem;
+          font-weight: 600;
         }
         .modal-actions {
           display: flex;

@@ -35,8 +35,8 @@ export const ScrollProgressBar = () => {
         }
         .scroll-progress-bar {
           height: 100%;
-          background: linear-gradient(90deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
-          box-shadow: 0 0 12px rgba(168, 85, 247, 0.8), 0 0 20px rgba(99, 102, 241, 0.6);
+          background: var(--gradient-brand);
+          box-shadow: 0 0 14px var(--accent-soft-border);
           transition: width 0.1s ease-out;
         }
       `}</style>

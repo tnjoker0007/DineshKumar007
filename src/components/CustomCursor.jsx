@@ -96,11 +96,11 @@ export const CustomCursor = () => {
           left: -4px;
           width: 8px;
           height: 8px;
-          background: #38bdf8;
-          border-radius: 50%;
+          background: var(--accent-primary);
+          border-radius: 2px;
           pointer-events: none;
-          box-shadow: 0 0 12px #38bdf8;
-          transition: width 0.2s, height 0.2s, background-color 0.2s;
+          box-shadow: 0 0 12px var(--accent-primary);
+          transition: width 0.2s, height 0.2s, background-color 0.2s, transform 0.2s;
           will-change: transform;
         }
         .cursor-dot.hovered {
@@ -108,8 +108,8 @@ export const CustomCursor = () => {
           height: 12px;
           top: -6px;
           left: -6px;
-          background: #f43f5e;
-          box-shadow: 0 0 18px #f43f5e;
+          background: var(--accent-tertiary);
+          box-shadow: 0 0 18px var(--accent-tertiary);
         }
         .cursor-ring {
           position: fixed;
@@ -117,10 +117,10 @@ export const CustomCursor = () => {
           left: -18px;
           width: 36px;
           height: 36px;
-          border: 1.5px solid rgba(99, 102, 241, 0.65);
+          border: 1.5px solid var(--accent-soft-border);
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+          box-shadow: 0 0 18px var(--accent-soft);
           transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s;
           will-change: transform;
         }
@@ -129,13 +129,13 @@ export const CustomCursor = () => {
           left: -26px;
           width: 52px;
           height: 52px;
-          border-color: #a855f7;
-          background: rgba(168, 85, 247, 0.08);
-          box-shadow: 0 0 30px rgba(168, 85, 247, 0.45);
+          border-color: var(--accent-primary);
+          background: var(--accent-soft);
+          box-shadow: 0 0 28px var(--accent-soft);
         }
         .cursor-ring.clicked {
           transform: scale(0.85);
-          border-color: #10b981;
+          border-color: var(--accent-secondary);
         }
       `}</style>
     </div>

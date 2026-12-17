@@ -111,6 +111,30 @@ export const defaultPortfolioData = {
       featured: true
     },
     {
+      id: "p-portfolio-cms",
+      title: "Enterprise Portfolio & Real-Time Data Control CMS",
+      shortDesc: "Full-stack React portfolio and real-time Upstash Redis CMS with Google Authenticator TOTP 2FA and client-side PDF certificate rendering.",
+      longDesc: "Custom-engineered personal portfolio and serverless content management system built with React 18, Vite, Vercel API routes, and Upstash Redis cloud persistence. Features 2-step TOTP authentication, live inquiry dispatch, dynamic category filtering, PDF.js canvas certificate verification, and custom ambient HUD visualizers.",
+      category: "Web App",
+      tags: ["React", "Vite", "Upstash Redis", "Serverless API", "TOTP 2FA", "PDF.js"],
+      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+      liveUrl: "https://dinesh-kumar007.vercel.app",
+      githubUrl: "https://github.com/tnjoker0007/DineshKumar007",
+      featured: true
+    },
+    {
+      id: "p-surprise",
+      title: "Celestial Interactive GSAP Showcase",
+      shortDesc: "Motion-choreographed web experience built with GSAP timelines, responsive typography, and custom visual storytelling.",
+      longDesc: "Interactive front-end creative showcase combining GSAP animation choreography, custom CSS atmospheric layers, and multi-font editorial typography for smooth cross-device storytelling.",
+      category: "UI/UX Design",
+      tags: ["HTML5", "CSS3", "JavaScript", "GSAP", "Motion UI"],
+      image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&q=80&w=800",
+      liveUrl: "",
+      githubUrl: "https://github.com/tnjoker0007/surprise",
+      featured: false
+    },
+    {
       id: "p2",
       title: "LTI Real-Time Portal (Frontend)",
       shortDesc: "Real-time project management and team coordination portal built during LTI Team Lead tenure.",
@@ -140,34 +164,34 @@ export const defaultPortfolioData = {
       shortDesc: "Comprehensive enterprise technology stack and platform infrastructure for LTI project execution.",
       longDesc: "Unified developer platform tools, deployment automation, and system administration services built for team operations.",
       category: "Web App",
-      tags: ["Java Tools", "DevOps", "Tech Infrastructure", "Platform Engineering"],
+      tags: ["Python", "Java Tools", "DevOps", "Tech Infrastructure", "Platform Engineering"],
       image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
-      githubUrl: "https://github.com/tnjoker0007/lti_tech_platforms",
+      githubUrl: "https://github.com/lti4webgit/lti_tech_platforms",
       featured: true
     },
     {
       id: "p5",
       title: "LTI Portfolio Application (Frontend)",
       shortDesc: "High-performance responsive frontend web platform for corporate portfolio & client showcase.",
-      longDesc: "Built with modern component architecture, smooth micro-animations, and dynamic data visualization.",
+      longDesc: "Built with modern TypeScript component architecture, smooth micro-animations, and dynamic data visualization.",
       category: "Web App",
-      tags: ["React", "JavaScript", "CSS3", "UI/UX Architecture"],
+      tags: ["TypeScript", "React", "CSS3", "UI/UX Architecture"],
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
-      githubUrl: "https://github.com/tnjoker0007/asma-portfolio-frontend",
+      githubUrl: "https://github.com/lti4webgit/asma-portfolio-frontend",
       featured: false
     },
     {
       id: "p6",
       title: "LTI Portfolio Application (Backend)",
       shortDesc: "Scalable RESTful API backend service managing content storage and security authentication.",
-      longDesc: "Backend service managing cloud data persistence, authentication middleware, and administrative control APIs.",
+      longDesc: "Flask and MongoDB Atlas backend service managing cloud data persistence, JWT authentication middleware, Cloudinary media, and administrative control APIs.",
       category: "Web App",
-      tags: ["Node.js", "Express API", "Security Auth", "Database"],
+      tags: ["Python", "Flask", "MongoDB Atlas", "JWT Auth", "REST API"],
       image: "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800",
       liveUrl: "",
-      githubUrl: "https://github.com/tnjoker0007/asma-portfolio-backend",
+      githubUrl: "https://github.com/lti4webgit/asma-portfolio-backend",
       featured: false
     }
   ],

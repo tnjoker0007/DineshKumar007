@@ -399,16 +399,16 @@ export const CertificatesPage = () => {
 
         .modal-cert-banner-card {
           width: 100%;
-          background: linear-gradient(135deg, #090d16 0%, #111c35 100%);
+          background: var(--bg-primary);
           padding: 2.2rem 1.8rem;
           border-bottom: 1px solid var(--border-light);
           text-align: center;
         }
         .cert-visual-frame {
-          border: 1px dashed rgba(16, 185, 129, 0.3);
+          border: 1px dashed var(--accent-soft-border);
           border-radius: 12px;
           padding: 1.8rem 1.2rem;
-          background: rgba(16, 185, 129, 0.03);
+          background: var(--accent-soft);
           display: flex;
           flex-direction: column;
           align-items: center;
@@ -421,13 +421,13 @@ export const CertificatesPage = () => {
           font-size: 0.75rem;
           font-weight: 800;
           letter-spacing: 1px;
-          color: #34d399;
+          color: var(--accent-emerald);
           text-transform: uppercase;
         }
         .cert-banner-heading {
           font-size: 1.3rem;
           font-weight: 800;
-          color: #ffffff;
+          color: var(--text-main);
           margin-top: 0.4rem;
         }
         .cert-banner-sub {
@@ -435,7 +435,7 @@ export const CertificatesPage = () => {
           color: var(--text-muted);
         }
         .cert-banner-sub strong {
-          color: #38bdf8;
+          color: var(--accent-primary);
         }
         .cert-banner-org {
           font-size: 0.82rem;

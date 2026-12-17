@@ -162,12 +162,12 @@ export const Navbar = () => {
           width: 38px;
           height: 38px;
           border-radius: 10px;
-          background: var(--gradient-brand);
+          background: var(--gradient-btn);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #fff;
-          box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+          color: var(--on-accent);
+          box-shadow: 0 4px 16px var(--accent-soft-border);
         }
         .logo-sparkle {
           animation: float 3s ease-in-out infinite;
@@ -204,17 +204,17 @@ export const Navbar = () => {
         }
         .nav-link.active {
           color: var(--accent-primary);
-          background: rgba(99, 102, 241, 0.12);
+          background: var(--accent-soft);
         }
         .nav-btn-hire {
-          background: var(--gradient-brand);
-          color: #ffffff !important;
-          box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+          background: var(--gradient-btn);
+          color: var(--on-accent) !important;
+          box-shadow: 0 4px 16px var(--accent-soft-border);
           padding: 0.55rem 1.2rem;
         }
         .nav-btn-hire:hover {
           transform: translateY(-2px);
-          box-shadow: 0 6px 20px rgba(168, 85, 247, 0.5);
+          box-shadow: 0 6px 22px var(--border-glow);
         }
         .navbar-controls {
           display: flex;
@@ -273,12 +273,12 @@ export const Navbar = () => {
           cursor: pointer;
         }
         .mobile-nav-link.active {
-          background: rgba(99, 102, 241, 0.15);
+          background: var(--accent-soft);
           color: var(--accent-primary);
         }
         .mobile-btn-hire {
-          background: var(--gradient-brand);
-          color: #ffffff;
+          background: var(--gradient-btn);
+          color: var(--on-accent);
           justify-content: center;
         }
         @media (max-width: 900px) {

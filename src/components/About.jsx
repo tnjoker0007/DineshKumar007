@@ -191,8 +191,9 @@ export const About = () => {
           width: 44px;
           height: 44px;
           border-radius: 12px;
-          background: rgba(99, 102, 241, 0.15);
+          background: var(--accent-soft);
           color: var(--accent-primary);
+          border: 1px solid var(--accent-soft-border);
           display: flex;
           align-items: center;
           justify-content: center;

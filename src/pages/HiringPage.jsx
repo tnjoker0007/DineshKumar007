@@ -339,7 +339,7 @@ export const HiringPage = () => {
           color: var(--text-main);
         }
         .chip-btn.selected {
-          background: rgba(99, 102, 241, 0.15);
+          background: var(--accent-soft);
           border-color: var(--accent-primary);
           color: var(--accent-primary);
         }

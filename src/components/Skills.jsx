@@ -133,10 +133,10 @@ export const Skills = () => {
           transform: translateY(-2px);
         }
         .cat-tab-btn.active {
-          background: var(--gradient-brand);
-          color: #ffffff;
+          background: var(--gradient-btn);
+          color: var(--on-accent);
           border-color: transparent;
-          box-shadow: 0 4px 18px rgba(99, 102, 241, 0.35);
+          box-shadow: 0 4px 18px var(--accent-soft-border);
         }
         .grid-3 {
           display: grid;
@@ -152,7 +152,7 @@ export const Skills = () => {
         .skill-card:hover {
           transform: translateY(-4px);
           border-color: var(--accent-primary);
-          box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+          box-shadow: 0 10px 25px var(--accent-soft);
         }
         .skill-info {
           display: flex;
@@ -168,7 +168,8 @@ export const Skills = () => {
           width: 42px;
           height: 42px;
           border-radius: 12px;
-          background: rgba(99, 102, 241, 0.12);
+          background: var(--accent-soft);
+          border: 1px solid var(--accent-soft-border);
           color: var(--accent-primary);
           display: flex;
           align-items: center;

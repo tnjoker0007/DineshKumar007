@@ -134,8 +134,8 @@ export const Footer = () => {
           transition: all var(--transition-fast);
         }
         .social-link-btn:hover {
-          background: var(--gradient-brand);
-          color: #fff;
+          background: var(--gradient-btn);
+          color: var(--on-accent);
           transform: translateY(-2px);
         }
         .footer-bottom {

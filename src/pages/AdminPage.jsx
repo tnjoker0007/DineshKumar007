@@ -1214,7 +1214,7 @@ export const AdminPage = () => {
           cursor: pointer;
         }
         .admin-tab.active {
-          background: rgba(99, 102, 241, 0.15);
+          background: var(--accent-soft);
           color: var(--accent-primary);
           border-color: var(--accent-primary);
         }
@@ -1294,12 +1294,12 @@ export const AdminPage = () => {
           align-items: center;
           gap: 0.6rem;
           padding: 0.9rem 1.4rem;
-          background: var(--gradient-brand);
-          color: #fff;
+          background: var(--gradient-btn);
+          color: var(--on-accent);
           border-radius: var(--radius-full);
-          font-weight: 600;
+          font-weight: 700;
           font-size: 0.9rem;
-          box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+          box-shadow: 0 10px 30px var(--accent-soft-border);
         }
         .inquiry-list {
           display: flex;
