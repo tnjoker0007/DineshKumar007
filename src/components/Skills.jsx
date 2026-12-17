@@ -128,15 +128,20 @@ export const Skills = () => {
           transition: all var(--transition-fast);
         }
         .cat-tab-btn:hover {
-          color: var(--text-main);
-          border-color: var(--accent-primary);
+          color: var(--pop-cyan);
+          border-color: var(--pop-cyan);
+          box-shadow: 0 0 16px -4px rgba(0, 240, 255, 0.4);
           transform: translateY(-2px);
         }
         .cat-tab-btn.active {
-          background: var(--gradient-btn);
-          color: #ffffff;
+          background: var(--text-main);
+          color: var(--bg-primary);
           border-color: transparent;
-          box-shadow: 0 6px 20px -4px rgba(0, 180, 255, 0.48), 0 0 12px -4px rgba(255, 46, 76, 0.35);
+        }
+        .cat-tab-btn.active:hover {
+          background: var(--pop-btn-gradient);
+          color: #ffffff;
+          box-shadow: 0 6px 20px -4px rgba(0, 240, 255, 0.48), 0 0 12px -4px rgba(236, 72, 153, 0.35);
         }
         .skills-grid {
           display: grid;
@@ -165,13 +170,20 @@ export const Skills = () => {
           width: 44px;
           height: 44px;
           border-radius: 12px;
-          background: var(--accent-soft);
-          border: 1px solid var(--accent-soft-border);
-          color: var(--accent-primary);
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--border-light);
+          color: var(--text-main);
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
+          transition: all var(--transition-fast);
+        }
+        .skill-card:hover .skill-icon {
+          background: rgba(0, 240, 255, 0.14);
+          border-color: var(--pop-cyan);
+          color: var(--pop-cyan);
+          box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.45);
         }
         .skill-name {
           font-family: var(--font-display);
@@ -197,8 +209,8 @@ export const Skills = () => {
           transition: background var(--transition-fast), box-shadow var(--transition-fast);
         }
         .skill-card:hover .skill-node-dot {
-          background: var(--accent-emerald);
-          box-shadow: 0 0 12px var(--accent-emerald);
+          background: var(--pop-emerald);
+          box-shadow: 0 0 14px var(--pop-emerald);
         }
       `}</style>
     </section>

@@ -132,6 +132,12 @@ export const Experience = () => {
           font-weight: 700;
           color: var(--accent-primary);
         }
+        .timeline-card:hover .timeline-company {
+          color: var(--pop-cyan);
+        }
+        .timeline-card:hover .achieve-icon {
+          color: var(--pop-emerald);
+        }
         .timeline-submeta {
           display: flex;
           flex-wrap: wrap;

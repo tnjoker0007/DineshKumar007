@@ -95,6 +95,13 @@ export const Footer = () => {
           flex-direction: column;
           gap: 1rem;
         }
+        .footer-logo-img {
+          filter: grayscale(100%);
+          transition: filter var(--transition-fast);
+        }
+        .footer-brand .brand-logo:hover .footer-logo-img {
+          filter: grayscale(0%);
+        }
         .footer-bio {
           color: var(--text-muted);
           font-size: 0.92rem;
@@ -121,7 +128,7 @@ export const Footer = () => {
           transition: color var(--transition-fast);
         }
         .footer-links button:hover {
-          color: var(--accent-primary);
+          color: var(--pop-cyan);
         }
         .social-links-row {
           display: flex;
@@ -139,9 +146,10 @@ export const Footer = () => {
           transition: all var(--transition-fast);
         }
         .social-link-btn:hover {
-          background: var(--gradient-btn);
-          color: var(--on-accent);
+          background: var(--pop-btn-gradient);
+          color: #ffffff;
           transform: translateY(-2px);
+          box-shadow: 0 0 18px rgba(0, 240, 255, 0.5);
         }
         .footer-bottom {
           display: flex;
@@ -163,7 +171,7 @@ export const Footer = () => {
           cursor: pointer;
         }
         .admin-footer-link:hover {
-          color: var(--accent-primary);
+          color: var(--pop-cyan);
         }
         @media (max-width: 768px) {
           .footer-grid { grid-template-columns: 1fr; gap: 2rem; }

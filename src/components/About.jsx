@@ -150,16 +150,30 @@ export const About = () => {
           letter-spacing: 0.14em;
           color: var(--accent-primary);
         }
+        .about-card:hover .about-mono-tag {
+          color: var(--pop-cyan);
+        }
         .about-status-dot {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: var(--accent-primary);
-          box-shadow: 0 0 12px var(--accent-primary);
+          background: var(--text-main);
+          box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+          transition: all var(--transition-fast);
+        }
+        .about-card:hover .about-status-dot {
+          background: var(--pop-cyan);
+          box-shadow: 0 0 14px var(--pop-cyan);
         }
         .about-heading {
           font-size: 1.55rem;
           background: var(--gradient-brand);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        .about-card:hover .about-heading {
+          background: var(--pop-gradient);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -245,6 +259,22 @@ export const About = () => {
           font-size: 0.85rem;
           color: var(--text-muted);
           line-height: 1.45;
+        }
+        .value-item:hover .value-icon-box {
+          background: rgba(0, 240, 255, 0.14);
+          border-color: var(--pop-cyan);
+          color: var(--pop-cyan);
+          box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.5);
+        }
+        .value-item:hover .value-index {
+          color: var(--pop-cyan);
+        }
+        .edu-card:hover .edu-icon-box {
+          background: rgba(0, 240, 255, 0.14);
+          border-color: var(--pop-cyan);
+        }
+        .edu-card:hover .edu-icon {
+          color: var(--pop-cyan);
         }
         .edu-card {
           padding: 1.45rem;

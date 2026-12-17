@@ -99,6 +99,17 @@ export const Services = () => {
           font-weight: 700;
           color: var(--accent-primary);
         }
+        .service-card:hover .price-tag {
+          color: var(--pop-cyan);
+          border-color: var(--pop-cyan);
+          background: rgba(0, 240, 255, 0.12);
+        }
+        .service-card:hover .service-num {
+          color: var(--pop-pink);
+        }
+        .service-card:hover .deliv-icon {
+          color: var(--pop-emerald);
+        }
         .service-title {
           font-size: 1.35rem;
           font-weight: 700;

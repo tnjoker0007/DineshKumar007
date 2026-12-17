@@ -251,15 +251,20 @@ export const Projects = () => {
           transition: all var(--transition-fast);
         }
         .filter-btn:hover {
-          color: var(--text-main);
-          border-color: var(--accent-primary);
+          color: var(--pop-cyan);
+          border-color: var(--pop-cyan);
+          box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.45);
           transform: translateY(-2px);
         }
         .filter-btn.active {
-          background: var(--gradient-btn);
-          color: #ffffff;
+          background: var(--text-main);
+          color: var(--bg-primary);
           border-color: transparent;
-          box-shadow: 0 6px 22px -4px rgba(0, 180, 255, 0.5), 0 0 14px -4px rgba(255, 46, 76, 0.35);
+        }
+        .filter-btn.active:hover {
+          background: var(--pop-btn-gradient);
+          color: #ffffff;
+          box-shadow: 0 6px 22px -4px rgba(0, 240, 255, 0.5), 0 0 14px -4px rgba(236, 72, 153, 0.4);
         }
         .projects-showcase-grid {
           display: grid;
@@ -343,15 +348,20 @@ export const Projects = () => {
           left: 1rem;
           padding: 0.28rem 0.78rem;
           border-radius: var(--radius-full);
-          background: var(--gradient-btn);
-          color: #ffffff;
+          background: rgba(255, 255, 255, 0.92);
+          color: #050505;
           font-family: var(--font-mono);
           font-size: 0.7rem;
           font-weight: 700;
           text-transform: uppercase;
           letter-spacing: 0.7px;
-          box-shadow: 0 4px 16px rgba(0, 180, 255, 0.45);
           z-index: 3;
+          transition: all var(--transition-fast);
+        }
+        .project-card:hover .badge-featured {
+          background: var(--pop-btn-gradient);
+          color: #ffffff;
+          box-shadow: 0 4px 18px rgba(0, 240, 255, 0.55);
         }
         .project-index-pill {
           position: absolute;
@@ -388,9 +398,13 @@ export const Projects = () => {
           font-family: var(--font-mono);
           font-size: 0.74rem;
           font-weight: 700;
-          color: var(--accent-primary);
+          color: var(--text-dim);
           text-transform: uppercase;
           letter-spacing: 0.06em;
+          transition: color var(--transition-fast);
+        }
+        .project-card:hover .project-category {
+          color: var(--pop-cyan);
         }
         .project-title {
           font-size: 1.24rem;
@@ -452,9 +466,10 @@ export const Projects = () => {
           transition: all var(--transition-fast);
         }
         .link-icon-btn:hover {
-          color: var(--accent-primary);
-          border-color: var(--accent-primary);
-          background: var(--accent-soft);
+          color: var(--pop-cyan);
+          border-color: var(--pop-cyan);
+          background: rgba(0, 240, 255, 0.12);
+          box-shadow: 0 0 18px -4px rgba(0, 240, 255, 0.45);
           transform: translateY(-2px);
         }
         .private-repo-badge {

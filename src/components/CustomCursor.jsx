@@ -96,11 +96,11 @@ export const CustomCursor = () => {
           left: -4px;
           width: 8px;
           height: 8px;
-          background: #00f0ff;
+          background: #ffffff;
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 14px #00f0ff, 0 0 28px rgba(0, 240, 255, 0.55);
-          transition: width 0.2s, height 0.2s, background-color 0.2s;
+          box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+          transition: width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
           will-change: transform;
         }
         .cursor-dot.hovered {
@@ -108,8 +108,8 @@ export const CustomCursor = () => {
           height: 11px;
           top: -5.5px;
           left: -5.5px;
-          background: #ffffff;
-          box-shadow: 0 0 18px #00f0ff, 0 0 34px rgba(0, 136, 255, 0.75);
+          background: #00f0ff;
+          box-shadow: 0 0 18px #00f0ff, 0 0 34px rgba(236, 72, 153, 0.75);
         }
         .cursor-ring {
           position: fixed;
@@ -117,11 +117,11 @@ export const CustomCursor = () => {
           left: -20px;
           width: 40px;
           height: 40px;
-          border: 1.5px dashed rgba(0, 240, 255, 0.72);
+          border: 1.5px dashed rgba(255, 255, 255, 0.55);
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
-          transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s;
+          box-shadow: 0 0 14px rgba(255, 255, 255, 0.15);
+          transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s, box-shadow 0.25s;
           will-change: transform;
         }
         .cursor-ring.hovered {
@@ -136,7 +136,7 @@ export const CustomCursor = () => {
         }
         .cursor-ring.clicked {
           transform: scale(0.84);
-          border-color: #ffffff;
+          border-color: #ec4899;
         }
       `}</style>
     </div>

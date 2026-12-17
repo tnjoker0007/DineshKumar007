@@ -259,10 +259,17 @@ export const JarvisVoiceHUD = () => {
           gap: 0.5rem;
           padding: 0.38rem;
           border-radius: 9999px;
-          background: rgba(4, 12, 26, 0.88);
+          background: rgba(10, 10, 10, 0.9);
           backdrop-filter: blur(18px);
-          border: 1px solid var(--accent-soft-border);
-          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), 0 0 22px rgba(0, 240, 255, 0.25);
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72);
+          filter: grayscale(100%);
+          transition: all var(--transition-fast);
+        }
+        .jarvis-dock-triggers:hover {
+          filter: grayscale(0%);
+          border-color: var(--pop-cyan);
+          box-shadow: 0 12px 32px rgba(0, 240, 255, 0.35);
         }
         [data-theme="light"] .jarvis-dock-triggers {
           background: rgba(255, 255, 255, 0.92);
@@ -271,9 +278,9 @@ export const JarvisVoiceHUD = () => {
           width: 38px;
           height: 38px;
           border-radius: 50%;
-          border: 1px solid var(--accent-soft-border);
-          background: var(--accent-soft);
-          color: var(--accent-primary);
+          border: 1px solid var(--border-light);
+          background: rgba(255, 255, 255, 0.06);
+          color: var(--text-main);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -281,9 +288,10 @@ export const JarvisVoiceHUD = () => {
           transition: all var(--transition-fast);
         }
         .jarvis-mic-btn:hover, .jarvis-mic-btn.is-listening {
-          background: var(--gradient-btn);
-          color: var(--on-accent);
-          box-shadow: 0 0 20px rgba(0, 240, 255, 0.65);
+          background: var(--pop-btn-gradient);
+          color: #ffffff;
+          border-color: transparent;
+          box-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
         }
         .jarvis-terminal-btn {
           display: inline-flex;
@@ -426,3 +434,4 @@ export const JarvisVoiceHUD = () => {
     </div>
   );
 };
+

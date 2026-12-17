@@ -181,9 +181,9 @@ export const Navbar = () => {
           border-bottom-color: var(--border-light);
         }
         .navbar-header.is-scrolled {
-          background: rgba(5, 7, 12, 0.88);
-          border-bottom-color: var(--accent-soft-border);
-          box-shadow: 0 10px 35px rgba(0, 0, 0, 0.5);
+          background: rgba(6, 6, 6, 0.9);
+          border-bottom-color: var(--border-light);
+          box-shadow: 0 10px 35px rgba(0, 0, 0, 0.65);
         }
         [data-theme="light"] .navbar-header.is-scrolled {
           background: rgba(255, 255, 255, 0.94);
@@ -206,20 +206,30 @@ export const Navbar = () => {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: rgba(0, 240, 255, 0.12);
-          border: 1px solid var(--accent-soft-border);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid var(--border-light);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--accent-primary);
-          box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+          color: var(--text-main);
+          transition: all var(--transition-fast);
+        }
+        .brand-logo:hover .logo-badge {
+          background: rgba(0, 240, 255, 0.14);
+          border-color: var(--pop-cyan);
+          color: var(--pop-cyan);
+          box-shadow: 0 0 22px rgba(0, 240, 255, 0.5);
         }
         .logo-ring-spin {
           position: absolute;
           inset: -4px;
           border-radius: 50%;
-          border: 1.5px dashed rgba(0, 240, 255, 0.65);
+          border: 1.5px dashed rgba(255, 255, 255, 0.45);
           animation: orbitSpin 12s linear infinite;
+          transition: border-color var(--transition-fast);
+        }
+        .brand-logo:hover .logo-ring-spin {
+          border-color: var(--pop-cyan);
         }
         .logo-sparkle {
           animation: float 3s ease-in-out infinite;
@@ -256,23 +266,30 @@ export const Navbar = () => {
           transition: all var(--transition-fast);
         }
         .nav-link:hover {
-          color: var(--text-main);
-          background: rgba(255, 255, 255, 0.06);
+          color: var(--pop-cyan);
+          background: rgba(0, 240, 255, 0.1);
+          box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.38);
         }
         .nav-link.active {
-          color: var(--accent-primary);
-          background: var(--accent-soft);
-          box-shadow: inset 0 0 0 1px var(--accent-soft-border);
+          color: var(--text-main);
+          background: rgba(255, 255, 255, 0.1);
+          box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+        }
+        .nav-link.active:hover {
+          color: var(--pop-cyan);
+          background: rgba(0, 240, 255, 0.12);
+          box-shadow: inset 0 0 0 1px var(--pop-cyan);
         }
         .nav-btn-hire {
-          background: var(--gradient-btn);
-          color: #ffffff !important;
-          box-shadow: 0 4px 18px rgba(0, 180, 255, 0.35);
+          background: var(--text-main);
+          color: var(--bg-primary) !important;
           padding: 0.5rem 1.15rem;
         }
         .nav-btn-hire:hover {
+          background: var(--pop-btn-gradient);
+          color: #ffffff !important;
           transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(0, 180, 255, 0.55), 0 0 18px rgba(255, 46, 76, 0.35);
+          box-shadow: 0 8px 24px rgba(0, 240, 255, 0.55), 0 0 18px rgba(236, 72, 153, 0.35);
         }
         .navbar-controls {
           display: flex;
@@ -296,8 +313,9 @@ export const Navbar = () => {
           transition: all var(--transition-fast);
         }
         .btn-theme-toggle:hover {
-          border-color: var(--accent-primary);
-          color: var(--accent-primary);
+          border-color: var(--pop-cyan);
+          color: var(--pop-cyan);
+          box-shadow: 0 0 18px rgba(0, 240, 255, 0.4);
           transform: rotate(15deg);
         }
         .mobile-menu-btn {

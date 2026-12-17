@@ -186,9 +186,17 @@ export const Hero = () => {
           padding: 0.65rem 1rem;
           margin-bottom: 2.4rem;
           border-radius: var(--radius-md);
-          background: rgba(0, 240, 255, 0.05);
-          border: 1px solid var(--accent-soft-border);
+          background: rgba(255, 255, 255, 0.04);
+          border: 1px solid var(--border-light);
           backdrop-filter: blur(12px);
+          filter: grayscale(100%);
+          transition: all var(--transition-normal);
+        }
+        .jarvis-boot-strip:hover {
+          filter: grayscale(0%);
+          background: rgba(0, 240, 255, 0.06);
+          border-color: var(--pop-cyan);
+          box-shadow: 0 0 26px -6px rgba(0, 240, 255, 0.4);
         }
         .boot-banner-left {
           display: flex;
@@ -199,16 +207,25 @@ export const Hero = () => {
           width: 9px;
           height: 9px;
           border-radius: 50%;
-          background: var(--accent-primary);
-          box-shadow: 0 0 12px var(--accent-primary);
+          background: var(--text-main);
+          box-shadow: 0 0 10px rgba(255, 255, 255, 0.65);
           animation: pulseGlow 2s ease-in-out infinite;
+          transition: all var(--transition-fast);
+        }
+        .jarvis-boot-strip:hover .boot-dot {
+          background: var(--pop-cyan);
+          box-shadow: 0 0 14px var(--pop-cyan);
         }
         .boot-cmd-text {
           font-family: var(--font-mono);
           font-size: 0.74rem;
           font-weight: 700;
           letter-spacing: 0.12em;
-          color: var(--accent-primary);
+          color: var(--text-main);
+          transition: color var(--transition-fast);
+        }
+        .jarvis-boot-strip:hover .boot-cmd-text {
+          color: var(--pop-cyan);
         }
         .boot-telemetry-pills {
           display: flex;
@@ -222,18 +239,24 @@ export const Hero = () => {
           gap: 0.35rem;
           padding: 0.24rem 0.62rem;
           border-radius: var(--radius-sm);
-          background: rgba(0, 136, 255, 0.1);
-          border: 1px solid rgba(0, 240, 255, 0.25);
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--border-light);
           font-family: var(--font-mono);
           font-size: 0.66rem;
           font-weight: 700;
           letter-spacing: 0.06em;
           color: var(--text-muted);
+          transition: all var(--transition-fast);
         }
-        .hud-status-pill.pill-emerald {
-          color: var(--accent-emerald);
-          border-color: rgba(0, 255, 163, 0.32);
-          background: rgba(0, 255, 163, 0.08);
+        .jarvis-boot-strip:hover .hud-status-pill {
+          background: rgba(0, 136, 255, 0.12);
+          border-color: rgba(0, 240, 255, 0.35);
+          color: #e0f7ff;
+        }
+        .jarvis-boot-strip:hover .hud-status-pill.pill-emerald {
+          color: var(--pop-emerald);
+          border-color: rgba(16, 185, 129, 0.45);
+          background: rgba(16, 185, 129, 0.12);
         }
         .hero-grid {
           display: grid;
@@ -260,7 +283,11 @@ export const Hero = () => {
           font-size: 0.82rem;
           font-weight: 700;
           letter-spacing: 0.22em;
-          color: var(--accent-primary);
+          color: var(--text-muted);
+          transition: color var(--transition-fast);
+        }
+        .hero-text:hover .hero-greeting {
+          color: var(--pop-cyan);
         }
         .hero-title {
           font-family: var(--font-display);
@@ -270,7 +297,6 @@ export const Hero = () => {
           margin: 0;
           letter-spacing: 0.01em;
           color: var(--text-main);
-          text-shadow: 0 0 36px rgba(0, 240, 255, 0.25);
         }
         .hero-title-subtitle {
           font-family: var(--font-hud);
@@ -280,6 +306,13 @@ export const Hero = () => {
           margin: 0.1rem 0 0.25rem;
           letter-spacing: 0.03em;
           background: var(--gradient-brand);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+          transition: filter var(--transition-normal);
+        }
+        .hero-text:hover .hero-title-subtitle {
+          background: var(--pop-gradient);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
@@ -297,7 +330,11 @@ export const Hero = () => {
           line-height: 1.72;
           max-width: 560px;
           padding-left: 0.9rem;
-          border-left: 2px solid var(--accent-soft-border);
+          border-left: 2px solid var(--border-light);
+          transition: border-color var(--transition-fast);
+        }
+        .hero-text:hover .hero-bio {
+          border-left-color: var(--pop-cyan);
         }
         .hero-actions {
           display: flex;
@@ -315,17 +352,16 @@ export const Hero = () => {
           gap: 0.6rem;
           background: transparent;
           border: none;
-          color: var(--accent-primary);
+          color: var(--text-dim);
           font-family: var(--font-mono);
           font-size: 0.72rem;
           font-weight: 700;
           letter-spacing: 0.18em;
           cursor: pointer;
-          opacity: 0.82;
-          transition: opacity var(--transition-fast);
+          transition: color var(--transition-fast);
         }
         .hero-scroll-cue:hover {
-          opacity: 1;
+          color: var(--pop-cyan);
         }
         .scroll-cue-line {
           width: 28px;
@@ -336,7 +372,7 @@ export const Hero = () => {
           animation: float 2.2s ease-in-out infinite;
         }
 
-        /* Holographic Arc-Reactor 3D Portrait Stage */
+        /* Holographic Arc-Reactor 3D Portrait Stage (B&W at Rest, Color Pop on Hover) */
         .hero-visual {
           display: flex;
           justify-content: center;
@@ -351,18 +387,26 @@ export const Hero = () => {
           align-items: center;
           justify-content: center;
           transform: perspective(1100px) rotateX(var(--hrx)) rotateY(var(--hry));
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
           transform-style: preserve-3d;
+          filter: grayscale(100%);
+        }
+        .hero-3d-stage:hover {
+          filter: grayscale(0%);
         }
         .reactor-aura {
           position: absolute;
           width: 390px;
           height: 390px;
           border-radius: 50%;
-          background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, rgba(0, 136, 255, 0.14) 45%, transparent 72%);
+          background: radial-gradient(circle, rgba(255, 255, 255, 0.16) 0%, rgba(163, 163, 163, 0.08) 45%, transparent 72%);
           filter: blur(22px);
           transform: translate3d(calc(var(--hx) * -0.5), calc(var(--hy) * -0.5), -30px);
           pointer-events: none;
+          transition: background 0.4s ease, transform 0.25s ease-out;
+        }
+        .hero-3d-stage:hover .reactor-aura {
+          background: radial-gradient(circle, rgba(0, 240, 255, 0.36) 0%, rgba(168, 85, 247, 0.22) 45%, transparent 72%);
         }
         .hud-svg-reticle {
           position: absolute;
@@ -370,6 +414,11 @@ export const Hero = () => {
           width: 100%;
           height: 100%;
           pointer-events: none;
+          filter: grayscale(100%) brightness(1.5);
+          transition: filter 0.4s ease;
+        }
+        .hero-3d-stage:hover .hud-svg-reticle {
+          filter: grayscale(0%) drop-shadow(0 0 12px rgba(0, 240, 255, 0.55));
         }
         .reticle-outer {
           animation: orbitSpin 30s linear infinite;
@@ -383,34 +432,46 @@ export const Hero = () => {
           height: 300px;
           border-radius: 50%;
           padding: 8px;
-          background: linear-gradient(145deg, rgba(0, 240, 255, 0.72), rgba(2, 8, 20, 0.9) 50%, rgba(0, 136, 255, 0.72));
-          box-shadow:
-            0 0 48px rgba(0, 240, 255, 0.35),
-            inset 0 0 28px rgba(0, 240, 255, 0.25);
+          background: linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(12, 12, 12, 0.95) 50%, rgba(163, 163, 163, 0.55));
+          box-shadow: 0 0 42px rgba(255, 255, 255, 0.14), inset 0 0 24px rgba(255, 255, 255, 0.12);
           display: flex;
           align-items: center;
           justify-content: center;
           overflow: hidden;
-          transform: translate3d(calc(var(--hx) * 0.4), calc(var(--hy) * 0.4), 24px);
-          transition: transform 0.25s ease-out;
+          transform: translate3d(calc(var(--hx) * 0.65), calc(var(--hy) * 0.65), 24px);
+          transition: transform 0.25s ease-out, box-shadow 0.4s ease, background 0.4s ease;
+        }
+        .hero-3d-stage:hover .avatar-frame {
+          background: linear-gradient(145deg, #00f0ff, #2563eb 50%, #ec4899);
+          box-shadow:
+            0 0 55px rgba(0, 240, 255, 0.48),
+            0 0 36px rgba(236, 72, 153, 0.32);
         }
         .avatar-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           border-radius: 50%;
-          filter: contrast(1.06) saturate(1.04);
+          filter: grayscale(100%) contrast(1.12);
           background-color: var(--bg-secondary);
+          transition: filter 0.45s ease;
+        }
+        .hero-3d-stage:hover .avatar-img {
+          filter: grayscale(0%) saturate(1.18) contrast(1.04);
         }
         .avatar-scan-beam {
           position: absolute;
           left: 0;
           right: 0;
           height: 36px;
-          background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.25), transparent);
-          border-bottom: 1.5px solid rgba(0, 240, 255, 0.7);
+          background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+          border-bottom: 1.5px solid rgba(255, 255, 255, 0.55);
           animation: avatarScan 4.5s ease-in-out infinite;
           pointer-events: none;
+        }
+        .hero-3d-stage:hover .avatar-scan-beam {
+          background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.28), transparent);
+          border-bottom-color: rgba(0, 240, 255, 0.85);
         }
         @keyframes avatarScan {
           0%, 100% { transform: translateY(-160px); opacity: 0.25; }
@@ -425,8 +486,8 @@ export const Hero = () => {
           border-radius: var(--radius-full);
           background: var(--glass-bg);
           backdrop-filter: blur(16px);
-          border: 1px solid var(--accent-soft-border);
-          box-shadow: 0 0 20px rgba(0, 240, 255, 0.22);
+          border: 1px solid var(--border-light);
+          box-shadow: var(--glass-shadow);
           font-family: var(--font-mono);
           font-size: 0.68rem;
           font-weight: 700;
@@ -434,40 +495,46 @@ export const Hero = () => {
           color: var(--text-main);
           z-index: 6;
           white-space: nowrap;
+          transition: all var(--transition-fast);
+        }
+        .hero-3d-stage:hover .hero-hud-chip {
+          border-color: var(--pop-cyan);
+          box-shadow: 0 0 22px rgba(0, 240, 255, 0.32);
         }
         .chip-top-left {
           top: 32px;
           left: -10px;
-          transform: translate3d(calc(var(--hx) * 0.75), calc(var(--hy) * 0.75), 40px);
+          transform: translate3d(calc(var(--hx) * 1.15), calc(var(--hy) * 1.15), 40px);
         }
         .chip-top-right {
           top: 72px;
           right: -14px;
-          transform: translate3d(calc(var(--hx) * -0.65), calc(var(--hy) * 0.65), 45px);
+          transform: translate3d(calc(var(--hx) * -1.0), calc(var(--hy) * 1.0), 45px);
         }
-        .hud-chip-icon { color: var(--accent-primary); }
+        .hud-chip-icon { color: var(--text-main); transition: color var(--transition-fast); }
+        .hero-3d-stage:hover .hud-chip-icon { color: var(--pop-cyan); }
 
         .social-icons {
           position: absolute;
           bottom: 8px;
           left: 50%;
-          transform: translate3d(calc(-50% + var(--hx) * 0.45), calc(var(--hy) * 0.45), 42px);
+          transform: translate3d(calc(-50% + var(--hx) * 0.85), calc(var(--hy) * 0.85), 42px);
           display: flex;
           gap: 0.7rem;
           padding: 0.45rem 0.85rem;
           border-radius: var(--radius-full);
           background: var(--glass-bg);
           backdrop-filter: blur(16px);
-          border: 1px solid var(--accent-soft-border);
-          box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
+          border: 1px solid var(--border-light);
+          box-shadow: var(--glass-shadow);
           z-index: 10;
         }
         .social-icon {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: rgba(0, 240, 255, 0.06);
-          border: 1px solid var(--accent-soft-border);
+          background: rgba(255, 255, 255, 0.06);
+          border: 1px solid var(--border-light);
           color: var(--text-main);
           display: flex;
           align-items: center;
@@ -476,11 +543,11 @@ export const Hero = () => {
           text-decoration: none;
         }
         .social-icon:hover {
-          background: var(--gradient-btn);
+          background: var(--pop-btn-gradient);
           border-color: transparent;
-          color: var(--on-accent);
+          color: #ffffff;
           transform: translateY(-3px);
-          box-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
+          box-shadow: 0 0 24px rgba(0, 240, 255, 0.65);
         }
 
         @media (max-width: 1024px) {

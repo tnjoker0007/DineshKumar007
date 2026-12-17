@@ -53,7 +53,7 @@ export const BlackPearlShipBg = () => {
           justify-content: center;
           transition: transform 0.1s linear;
           will-change: transform;
-          filter: drop-shadow(0 0 42px rgba(0, 240, 255, 0.45));
+          filter: grayscale(100%) drop-shadow(0 0 36px rgba(255, 255, 255, 0.25));
         }
         .black-pearl-img {
           width: 100%;
@@ -65,10 +65,10 @@ export const BlackPearlShipBg = () => {
         /* Light Theme Adaptation */
         [data-theme="light"] .black-pearl-ship-container {
           mix-blend-mode: multiply;
-          opacity: 0.38;
+          opacity: 0.25;
         }
         [data-theme="light"] .black-pearl-frame {
-          filter: invert(0.85) drop-shadow(0 0 28px rgba(2, 132, 199, 0.34));
+          filter: grayscale(100%) invert(0.85);
         }
 
         @media (max-width: 1024px) {

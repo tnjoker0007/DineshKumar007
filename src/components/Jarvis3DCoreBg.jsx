@@ -40,9 +40,9 @@ export const Jarvis3DCoreBg = () => {
     reactorGroup.position.set(isMobile ? 0 : 1.9, isMobile ? 0.4 : 0.1, -0.5);
     scene.add(reactorGroup);
 
-    const cyanColor = new THREE.Color(0x00f0ff);
-    const blueColor = new THREE.Color(0x0088ff);
-    const whiteColor = new THREE.Color(0xe0f7ff);
+    const cyanColor = new THREE.Color(0xffffff);
+    const blueColor = new THREE.Color(0xa3a3a3);
+    const whiteColor = new THREE.Color(0xf5f5f5);
 
     // 1. Central Procedural Energy Core (Shader + Inner Wireframe)
     const coreShaderMat = new THREE.ShaderMaterial({
@@ -88,10 +88,10 @@ export const Jarvis3DCoreBg = () => {
     const coreCage = new THREE.Mesh(
       new THREE.IcosahedronGeometry(1.42, 1),
       new THREE.MeshBasicMaterial({
-        color: 0x00f0ff,
+        color: 0xd4d4d4,
         wireframe: true,
         transparent: true,
-        opacity: 0.42
+        opacity: 0.34
       })
     );
     reactorGroup.add(coreCage);
@@ -100,9 +100,9 @@ export const Jarvis3DCoreBg = () => {
     const coilGroup = new THREE.Group();
     const coilGeo = new THREE.BoxGeometry(0.14, 0.46, 0.14);
     const coilMat = new THREE.MeshBasicMaterial({
-      color: 0x38bdf8,
+      color: 0xe5e5e5,
       transparent: true,
-      opacity: 0.7
+      opacity: 0.55
     });
     const coilCount = isMobile ? 8 : 12;
     for (let i = 0; i < coilCount; i++) {
@@ -116,10 +116,10 @@ export const Jarvis3DCoreBg = () => {
 
     // 3. Rotating Mechanical & Energy Rings
     const ringSpecs = [
-      { radius: 2.18, tube: 0.025, color: 0x00f0ff, opacity: 0.72, rx: 0.2, ry: 0.1, speedX: 0.002, speedY: 0.005, speedZ: 0.008 },
-      { radius: 2.68, tube: 0.018, color: 0x0088ff, opacity: 0.58, rx: 1.05, ry: 0.35, speedX: -0.004, speedY: 0.006, speedZ: -0.004 },
-      { radius: 3.18, tube: 0.014, color: 0xe0f7ff, opacity: 0.38, rx: 0.65, ry: -0.8, speedX: 0.003, speedY: -0.004, speedZ: 0.005 },
-      { radius: 3.72, tube: 0.022, color: 0x00f0ff, opacity: 0.42, rx: -0.5, ry: 0.6, speedX: -0.002, speedY: 0.003, speedZ: -0.006 }
+      { radius: 2.18, tube: 0.025, color: 0xffffff, opacity: 0.55, rx: 0.2, ry: 0.1, speedX: 0.002, speedY: 0.005, speedZ: 0.008 },
+      { radius: 2.68, tube: 0.018, color: 0xa3a3a3, opacity: 0.46, rx: 1.05, ry: 0.35, speedX: -0.004, speedY: 0.006, speedZ: -0.004 },
+      { radius: 3.18, tube: 0.014, color: 0xe5e5e5, opacity: 0.35, rx: 0.65, ry: -0.8, speedX: 0.003, speedY: -0.004, speedZ: 0.005 },
+      { radius: 3.72, tube: 0.022, color: 0xd4d4d4, opacity: 0.36, rx: -0.5, ry: 0.6, speedX: -0.002, speedY: 0.003, speedZ: -0.006 }
     ];
 
     const rings = [];
@@ -146,10 +146,10 @@ export const Jarvis3DCoreBg = () => {
       const seg = new THREE.Mesh(
         new THREE.RingGeometry(2.82, 2.94, 24, 1, (i * Math.PI * 2) / arcSegments, Math.PI / 6),
         new THREE.MeshBasicMaterial({
-          color: 0x00f0ff,
+          color: 0xe5e5e5,
           side: THREE.DoubleSide,
           transparent: true,
-          opacity: 0.52
+          opacity: 0.4
         })
       );
       arcGroup.add(seg);
@@ -160,7 +160,7 @@ export const Jarvis3DCoreBg = () => {
     const outerGeo = new THREE.Mesh(
       new THREE.OctahedronGeometry(4.35, 1),
       new THREE.MeshBasicMaterial({
-        color: 0x0088ff,
+        color: 0xa3a3a3,
         wireframe: true,
         transparent: true,
         opacity: 0.12
@@ -309,3 +309,4 @@ export const Jarvis3DCoreBg = () => {
     />
   );
 };
+

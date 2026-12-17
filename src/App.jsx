@@ -21,6 +21,7 @@ import { BlackPearlShipBg } from './components/BlackPearlShipBg';
 import { JarvisLiveWallpaperBg } from './components/JarvisLiveWallpaperBg';
 import { Jarvis3DCoreBg } from './components/Jarvis3DCoreBg';
 import { JarvisVoiceHUD } from './components/JarvisVoiceHUD';
+import { ImminentParallax3D } from './components/ImminentParallax3D';
 
 const MainContent = () => {
   const { currentPage } = usePortfolio();
@@ -36,6 +37,9 @@ const MainContent = () => {
 
       {/* Three.js Interactive 3D Holographic Arc Reactor & Particle Core */}
       <Jarvis3DCoreBg />
+
+      {/* Imminent Multi-Depth 3D Cursor Illusion Parallax Layers */}
+      <ImminentParallax3D />
 
       {/* Edwin Jarvis & Iron Man Rainmeter Live HUD Wallpaper */}
       <JarvisLiveWallpaperBg />
