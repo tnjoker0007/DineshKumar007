@@ -38,6 +38,7 @@ export const Projects = () => {
       <div className="container">
         <ScrollReveal animation="slide-up">
           <div className="section-header">
+            <span className="os-module-tag">SYS.03 // PROJECT DATABASE</span>
             <div className="badge badge-glow">
               <Briefcase size={14} />
               <span>Featured Portfolio</span>

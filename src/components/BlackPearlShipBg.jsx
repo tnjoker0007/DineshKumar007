@@ -40,7 +40,7 @@ export const BlackPearlShipBg = () => {
           transform: translateY(-50%);
           pointer-events: none;
           z-index: 0;
-          opacity: 0.38;
+          opacity: 0.22;
           mix-blend-mode: screen;
           transition: all 0.4s ease;
         }
@@ -53,7 +53,7 @@ export const BlackPearlShipBg = () => {
           justify-content: center;
           transition: transform 0.1s linear;
           will-change: transform;
-          filter: drop-shadow(0 0 42px rgba(0, 180, 255, 0.42)) drop-shadow(0 0 20px rgba(255, 46, 76, 0.22));
+          filter: drop-shadow(0 0 42px rgba(0, 240, 255, 0.45));
         }
         .black-pearl-img {
           width: 100%;

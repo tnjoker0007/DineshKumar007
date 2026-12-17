@@ -55,6 +55,7 @@ export const Skills = () => {
       <div className="container">
         <ScrollReveal animation="slide-up">
           <div className="section-header">
+            <span className="os-module-tag">SYS.02 // TECHNICAL CAPABILITIES MODULE</span>
             <div className="badge badge-glow">
               <Sparkles size={14} />
               <span>Technical Proficiency</span>
@@ -164,7 +165,7 @@ export const Skills = () => {
           width: 44px;
           height: 44px;
           border-radius: 12px;
-          background: linear-gradient(135deg, var(--accent-soft), var(--accent-red-soft));
+          background: var(--accent-soft);
           border: 1px solid var(--accent-soft-border);
           color: var(--accent-primary);
           display: flex;
@@ -196,8 +197,8 @@ export const Skills = () => {
           transition: background var(--transition-fast), box-shadow var(--transition-fast);
         }
         .skill-card:hover .skill-node-dot {
-          background: var(--accent-red);
-          box-shadow: 0 0 12px var(--accent-red);
+          background: var(--accent-emerald);
+          box-shadow: 0 0 12px var(--accent-emerald);
         }
       `}</style>
     </section>

@@ -53,6 +53,7 @@ export const Testimonials = () => {
         <ScrollReveal animation="slide-up">
           <div className="testimonials-header-row">
             <div className="section-header" style={{ marginBottom: 0 }}>
+              <span className="os-module-tag">SYS.06 // ACHIEVEMENT &amp; FEEDBACK RECORDS</span>
               <div className="badge badge-glow">
                 <Quote size={14} />
                 <span>Recommendations & Feedback</span>

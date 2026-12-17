@@ -12,6 +12,7 @@ export const Experience = () => {
       <div className="container">
         <ScrollReveal animation="slide-up">
           <div className="section-header">
+            <span className="os-module-tag">SYS.04 // EXPERIENCE ARCHIVE</span>
             <div className="badge badge-glow">
               <Briefcase size={14} />
               <span>Career Path</span>
@@ -83,8 +84,8 @@ export const Experience = () => {
           top: 8px;
           bottom: 8px;
           width: 2px;
-          background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-red) 100%);
-          box-shadow: 0 0 14px rgba(0, 180, 255, 0.45);
+          background: linear-gradient(180deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+          box-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
         }
         .timeline-item {
           position: relative;
@@ -105,8 +106,8 @@ export const Experience = () => {
           box-shadow: 0 0 16px var(--accent-primary);
         }
         .timeline-item:nth-child(even) .timeline-dot {
-          border-color: var(--accent-red);
-          box-shadow: 0 0 16px var(--accent-red);
+          border-color: var(--accent-secondary);
+          box-shadow: 0 0 16px var(--accent-secondary);
         }
         .timeline-card {
           padding: 1.9rem;

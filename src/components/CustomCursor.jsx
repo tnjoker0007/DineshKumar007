@@ -96,46 +96,47 @@ export const CustomCursor = () => {
           left: -4px;
           width: 8px;
           height: 8px;
-          background: #00b4ff;
+          background: #00f0ff;
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 14px #00b4ff, 0 0 28px rgba(0, 180, 255, 0.45);
+          box-shadow: 0 0 14px #00f0ff, 0 0 28px rgba(0, 240, 255, 0.55);
           transition: width 0.2s, height 0.2s, background-color 0.2s;
           will-change: transform;
         }
         .cursor-dot.hovered {
-          width: 12px;
-          height: 12px;
-          top: -6px;
-          left: -6px;
-          background: #ff2e4c;
-          box-shadow: 0 0 18px #ff2e4c, 0 0 32px rgba(255, 46, 76, 0.5);
+          width: 11px;
+          height: 11px;
+          top: -5.5px;
+          left: -5.5px;
+          background: #ffffff;
+          box-shadow: 0 0 18px #00f0ff, 0 0 34px rgba(0, 136, 255, 0.75);
         }
         .cursor-ring {
           position: fixed;
-          top: -18px;
-          left: -18px;
-          width: 36px;
-          height: 36px;
-          border: 1.5px solid rgba(0, 180, 255, 0.65);
+          top: -20px;
+          left: -20px;
+          width: 40px;
+          height: 40px;
+          border: 1.5px dashed rgba(0, 240, 255, 0.72);
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 20px rgba(0, 180, 255, 0.28);
+          box-shadow: 0 0 22px rgba(0, 240, 255, 0.28);
           transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s;
           will-change: transform;
         }
         .cursor-ring.hovered {
-          top: -26px;
-          left: -26px;
-          width: 52px;
-          height: 52px;
-          border-color: #ff2e4c;
-          background: rgba(255, 46, 76, 0.08);
-          box-shadow: 0 0 28px rgba(255, 46, 76, 0.4);
+          top: -28px;
+          left: -28px;
+          width: 56px;
+          height: 56px;
+          border-style: solid;
+          border-color: #00f0ff;
+          background: rgba(0, 240, 255, 0.09);
+          box-shadow: 0 0 32px rgba(0, 240, 255, 0.45);
         }
         .cursor-ring.clicked {
           transform: scale(0.84);
-          border-color: #38bdf8;
+          border-color: #ffffff;
         }
       `}</style>
     </div>

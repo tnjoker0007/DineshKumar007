@@ -18,6 +18,7 @@ export const About = () => {
       <div className="container">
         <ScrollReveal animation="slide-up">
           <div className="section-header">
+            <span className="os-module-tag">SYS.01 // PERSONAL PROFILE MODULE</span>
             <div className="badge badge-glow">
               <User size={14} />
               <span>About Me</span>
@@ -153,8 +154,8 @@ export const About = () => {
           width: 8px;
           height: 8px;
           border-radius: 50%;
-          background: var(--accent-red);
-          box-shadow: 0 0 12px var(--accent-red);
+          background: var(--accent-primary);
+          box-shadow: 0 0 12px var(--accent-primary);
         }
         .about-heading {
           font-size: 1.55rem;
@@ -213,7 +214,7 @@ export const About = () => {
           width: 46px;
           height: 46px;
           border-radius: 12px;
-          background: linear-gradient(135deg, var(--accent-soft), var(--accent-red-soft));
+          background: var(--accent-soft);
           color: var(--accent-primary);
           border: 1px solid var(--accent-soft-border);
           display: flex;
@@ -238,7 +239,7 @@ export const About = () => {
           font-family: var(--font-mono);
           font-size: 0.72rem;
           font-weight: 700;
-          color: var(--accent-red);
+          color: var(--accent-primary);
         }
         .value-desc {
           font-size: 0.85rem;
@@ -247,7 +248,7 @@ export const About = () => {
         }
         .edu-card {
           padding: 1.45rem;
-          border-left: 3px solid var(--accent-red);
+          border-left: 3px solid var(--accent-primary);
         }
         .edu-header {
           display: flex;
@@ -259,15 +260,15 @@ export const About = () => {
           width: 42px;
           height: 42px;
           border-radius: 10px;
-          background: var(--accent-red-soft);
-          border: 1px solid var(--accent-red-border);
+          background: var(--accent-soft);
+          border: 1px solid var(--accent-soft-border);
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
         }
         .edu-icon {
-          color: var(--accent-red);
+          color: var(--accent-primary);
         }
         .edu-degree {
           font-size: 1.02rem;

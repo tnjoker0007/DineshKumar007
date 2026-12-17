@@ -118,6 +118,7 @@ export const CertificatesPage = () => {
     <div className="certificates-page">
       <div className="container">
         <div className="section-header">
+          <span className="os-module-tag">SYS.ARCHIVE // ACHIEVEMENT RECORDS</span>
           <div className="badge badge-emerald">
             <ShieldCheck size={14} />
             <span>Verified Credentials ({certificates.length})</span>

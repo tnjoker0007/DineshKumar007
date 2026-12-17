@@ -97,6 +97,7 @@ export const HiringPage = () => {
     <div className="hiring-page">
       <div className="container">
         <div className="section-header">
+          <span className="os-module-tag">SYS.UPLINK // COMMUNICATION INTERFACE</span>
           <div className="badge badge-glow">
             <Send size={14} />
             <span>Hire Dinesh</span>

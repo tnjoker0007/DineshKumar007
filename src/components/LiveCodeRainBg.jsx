@@ -37,8 +37,8 @@ export const LiveCodeRainBg = () => {
     const colSpacing = 170;
     const columnsCount = Math.floor(canvas.width / colSpacing) + 2;
 
-    const darkColors = ['#00b4ff', '#38bdf8', '#2563eb', '#ff2e4c', '#e2e8f0', '#60a5fa', '#fb7185'];
-    const lightColors = ['#0284c7', '#1d4ed8', '#e11d48', '#0f172a', '#0369a1', '#be123c', '#334155'];
+    const darkColors = ['#00f0ff', '#38bdf8', '#0088ff', '#bae6fd', '#00ffa3', '#60a5fa', '#e0f2fe'];
+    const lightColors = ['#0284c7', '#0369a1', '#0ea5e9', '#1e40af', '#047857', '#0f172a', '#0284c7'];
     
     const columns = Array.from({ length: columnsCount }).map((_, i) => ({
       x: (i * colSpacing) + 15,

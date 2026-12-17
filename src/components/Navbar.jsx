@@ -83,7 +83,8 @@ export const Navbar = () => {
           onClick={() => { setCurrentPage('home'); setActiveSection('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         >
           <div className="logo-badge">
-            <Sparkles size={19} className="logo-sparkle" />
+            <span className="logo-ring-spin" aria-hidden="true"></span>
+            <Sparkles size={17} className="logo-sparkle" />
           </div>
           <span className="logo-text">
             {data.personalInfo.name.split(' ')[0]}<span className="text-gradient">.dev</span>
@@ -201,15 +202,24 @@ export const Navbar = () => {
           cursor: pointer;
         }
         .logo-badge {
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
-          background: var(--gradient-btn);
+          position: relative;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: rgba(0, 240, 255, 0.12);
+          border: 1px solid var(--accent-soft-border);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #fff;
-          box-shadow: 0 4px 18px rgba(0, 180, 255, 0.42);
+          color: var(--accent-primary);
+          box-shadow: 0 0 20px rgba(0, 240, 255, 0.35);
+        }
+        .logo-ring-spin {
+          position: absolute;
+          inset: -4px;
+          border-radius: 50%;
+          border: 1.5px dashed rgba(0, 240, 255, 0.65);
+          animation: orbitSpin 12s linear infinite;
         }
         .logo-sparkle {
           animation: float 3s ease-in-out infinite;

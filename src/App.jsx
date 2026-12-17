@@ -19,35 +19,43 @@ import { GlassCardSpotlight } from './components/GlassCardSpotlight';
 import { StickyLogo } from './components/StickyLogo';
 import { BlackPearlShipBg } from './components/BlackPearlShipBg';
 import { JarvisLiveWallpaperBg } from './components/JarvisLiveWallpaperBg';
+import { Jarvis3DCoreBg } from './components/Jarvis3DCoreBg';
+import { JarvisVoiceHUD } from './components/JarvisVoiceHUD';
 
 const MainContent = () => {
   const { currentPage } = usePortfolio();
 
   return (
     <div className="app-layout">
-      {/* Interactive Custom Glowing Cursor, Scroll Progress, Spotlight & Sticky Logo */}
+      {/* Interactive Custom Glowing Cursor, Scroll Progress, 3D Tilt & Spotlight, Sticky Logo */}
       <CustomCursor />
       <ScrollProgressBar />
       <GlassCardSpotlight />
       <StickyLogo />
+      <JarvisVoiceHUD />
 
-      {/* Edwin Jarvis & Iron Man Rainmeter Live HUD Wallpaper (40% Opacity) */}
+      {/* Three.js Interactive 3D Holographic Arc Reactor & Particle Core */}
+      <Jarvis3DCoreBg />
+
+      {/* Edwin Jarvis & Iron Man Rainmeter Live HUD Wallpaper */}
       <JarvisLiveWallpaperBg />
 
       {/* Rotating 3D Black Pearl Pirate Ship Background Element */}
       <BlackPearlShipBg />
 
-      {/* Live Animated Multi-Language Code Streams Backdrop (40% Opacity) */}
+      {/* Live Animated Multi-Language Code Streams Backdrop */}
       <LiveCodeRainBg />
 
-      {/* Animated Ambient Glass Background Orbs & Mesh */}
-      <div className="ambient-glass-bg">
+      {/* Ambient JARVIS Digital Grid & Scanline Sweeps */}
+      <div className="ambient-glass-bg" aria-hidden="true">
         <div className="glass-orb orb-1"></div>
         <div className="glass-orb orb-2"></div>
         <div className="glass-orb orb-3"></div>
         <div className="glass-orb orb-4"></div>
         <div className="glass-mesh-grid"></div>
       </div>
+      <div className="jarvis-scanline-overlay" aria-hidden="true"></div>
+      <div className="jarvis-scanner-beam" aria-hidden="true"></div>
 
       <Navbar />
 

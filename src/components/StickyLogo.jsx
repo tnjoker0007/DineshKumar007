@@ -30,19 +30,19 @@ export const StickyLogo = () => {
           justify-content: center;
           padding: 10px 18px;
           border-radius: 9999px;
-          background: rgba(8, 11, 18, 0.86);
+          background: rgba(4, 12, 26, 0.88);
           backdrop-filter: blur(18px);
           -webkit-backdrop-filter: blur(18px);
           border: 1.5px solid var(--accent-soft-border);
-          box-shadow: 0 14px 35px rgba(0, 0, 0, 0.65), 0 0 24px rgba(0, 180, 255, 0.32), 0 0 16px rgba(255, 46, 76, 0.18);
+          box-shadow: 0 14px 35px rgba(0, 0, 0, 0.72), 0 0 26px rgba(0, 240, 255, 0.32);
           cursor: pointer;
           transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .sticky-logo-container:hover {
           transform: translateY(-5px) scale(1.07);
-          border-color: var(--accent-red);
-          box-shadow: 0 18px 45px rgba(0, 180, 255, 0.45), 0 0 28px rgba(255, 46, 76, 0.35);
-          background: rgba(12, 16, 26, 0.96);
+          border-color: var(--accent-primary);
+          box-shadow: 0 18px 45px rgba(0, 240, 255, 0.55);
+          background: rgba(6, 18, 38, 0.96);
         }
         .sticky-logo-img {
           height: 56px;

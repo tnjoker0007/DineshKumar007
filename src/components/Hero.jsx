@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { Instagram, Twitter, Linkedin, Github, ArrowDown, Download, Send, Cpu, Terminal, Sparkles } from 'lucide-react';
+import { Instagram, Twitter, Linkedin, Github, ArrowDown, Download, Send, Cpu, ShieldCheck, Activity, Sparkles } from 'lucide-react';
 
 export const Hero = () => {
   const { data, setCurrentPage } = usePortfolio();
@@ -41,110 +41,124 @@ export const Hero = () => {
       onMouseMove={handleStageMouseMove}
       onMouseLeave={resetStage}
     >
-      {/* Cinematic Eclipse & Dual-Spectrum Atmospheric Glows */}
-      <div className="hero-glow-1" aria-hidden="true"></div>
-      <div className="hero-glow-2" aria-hidden="true"></div>
+      <div className="container">
+        {/* Top Decorative JARVIS Command Center Status Bar */}
+        <div className="jarvis-boot-strip animate-slide-up">
+          <div className="boot-banner-left">
+            <span className="boot-dot"></span>
+            <span className="boot-cmd-text">SYSTEM INITIALIZED // WELCOME TO MY DIGITAL WORLD</span>
+          </div>
+          <div className="boot-telemetry-pills" aria-hidden="true">
+            <span className="hud-status-pill"><Activity size={12} /> SYSTEM ONLINE</span>
+            <span className="hud-status-pill"><Cpu size={12} /> AI CORE ACTIVE</span>
+            <span className="hud-status-pill"><ShieldCheck size={12} /> DEVELOPER PROFILE LOADED</span>
+            <span className="hud-status-pill pill-emerald">ALL SYSTEMS OPERATIONAL</span>
+          </div>
+        </div>
 
-      <div className="container hero-grid">
-        {/* Left Column: Bold Futuristic Introduction */}
-        <div className="hero-content animate-slide-left">
-          <div className="hero-top-meta">
+        <div className="hero-grid">
+          {/* Left Column: Futuristic Command Introduction */}
+          <div className="hero-content animate-slide-left">
             <div className="badge badge-emerald animate-glow">
               <span className="dot-pulse"></span>
               {personalInfo.statusBadge}
             </div>
-            <span className="hero-kicker">
-              <Terminal size={13} />
-              <span>PORTFOLIO // SYSTEM ARCHITECT</span>
-            </span>
+
+            <div className="hero-text">
+              <span className="hero-greeting">&gt;_ IDENTITY_VERIFIED //</span>
+              <h1 className="hero-title">{personalInfo.name}</h1>
+              <h2 className="hero-title-subtitle">{personalInfo.title}</h2>
+
+              <p className="hero-tagline">{personalInfo.tagline}</p>
+              <p className="hero-bio">{personalInfo.bio}</p>
+
+              {/* Existing Action CTAs Preserved */}
+              <div className="hero-actions">
+                <a
+                  href="/Dinesh_Kumar_E_Resume.pdf"
+                  download="Dinesh_Kumar_E_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                >
+                  <Download size={17} />
+                  <span>Hire Me</span>
+                </a>
+
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => setCurrentPage('hire')}
+                >
+                  <Send size={16} />
+                  <span>Download CV</span>
+                </button>
+              </div>
+            </div>
+
+            <button type="button" className="hero-scroll-cue" onClick={scrollToAbout}>
+              <span className="scroll-cue-line"></span>
+              <ArrowDown size={14} className="scroll-cue-arrow" />
+              <span>INITIATE SYSTEM SCAN</span>
+            </button>
           </div>
 
-          <div className="hero-text">
-            <span className="hero-greeting">HI, I AM</span>
-            <h1 className="hero-title">{personalInfo.name}</h1>
-            <h2 className="hero-title-subtitle">{personalInfo.title}</h2>
+          {/* Right Column: Central Holographic Arc-Reactor Portrait HUD */}
+          <div className="hero-visual animate-slide-right">
+            <div className="hero-3d-stage">
+              <div className="reactor-aura" aria-hidden="true"></div>
 
-            <p className="hero-tagline">{personalInfo.tagline}</p>
-            <p className="hero-bio">{personalInfo.bio}</p>
+              {/* Calibrated SVG Mechanical HUD Reticle Rings */}
+              <svg className="hud-svg-reticle reticle-outer" viewBox="0 0 440 440" aria-hidden="true">
+                <circle cx="220" cy="220" r="206" fill="none" stroke="rgba(0, 240, 255, 0.35)" strokeWidth="1.5" strokeDasharray="16 10 4 10" />
+                <circle cx="220" cy="220" r="190" fill="none" stroke="rgba(0, 136, 255, 0.45)" strokeWidth="2" strokeDasharray="55 32 18 32" />
+              </svg>
 
-            {/* Existing Action CTAs Preserved */}
-            <div className="hero-actions">
-              <a
-                href="/Dinesh_Kumar_E_Resume.pdf"
-                download="Dinesh_Kumar_E_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                <Download size={17} />
-                <span>Hire Me</span>
-              </a>
+              <svg className="hud-svg-reticle reticle-inner" viewBox="0 0 440 440" aria-hidden="true">
+                <circle cx="220" cy="220" r="172" fill="none" stroke="rgba(0, 240, 255, 0.6)" strokeWidth="2.5" strokeDasharray="40 25 8 25" />
+              </svg>
 
-              <button
-                className="btn btn-secondary"
-                onClick={() => setCurrentPage('hire')}
-              >
-                <Send size={16} />
-                <span>Download CV</span>
-              </button>
-            </div>
-          </div>
+              {/* Floating Holographic HUD Readouts */}
+              <div className="hero-hud-chip chip-top-left" aria-hidden="true">
+                <Cpu size={13} className="hud-chip-icon" />
+                <span>CORE // ARC-01</span>
+              </div>
+              <div className="hero-hud-chip chip-top-right" aria-hidden="true">
+                <Sparkles size={13} className="hud-chip-icon" />
+                <span>{personalInfo.location}</span>
+              </div>
 
-          <button type="button" className="hero-scroll-cue" onClick={scrollToAbout}>
-            <span className="scroll-cue-line"></span>
-            <ArrowDown size={14} className="scroll-cue-arrow" />
-            <span>SCROLL TO EXPLORE</span>
-          </button>
-        </div>
+              <div className="avatar-frame">
+                <img
+                  src={personalInfo.avatar}
+                  alt={personalInfo.name}
+                  className="avatar-img"
+                />
+                <div className="avatar-scan-beam" aria-hidden="true"></div>
+              </div>
 
-        {/* Right Column: Interactive 3D Eclipse Holo-Stage */}
-        <div className="hero-visual animate-slide-right">
-          <div className="hero-3d-stage">
-            {/* Ambient Eclipse Sphere & Dual Rings */}
-            <div className="eclipse-corona" aria-hidden="true"></div>
-            <div className="eclipse-ring eclipse-ring-outer" aria-hidden="true"></div>
-            <div className="eclipse-ring eclipse-ring-inner" aria-hidden="true"></div>
-
-            {/* Floating 3D HUD Telemetry Chips */}
-            <div className="hero-hud-chip chip-top-left" aria-hidden="true">
-              <Cpu size={14} className="hud-chip-icon-blue" />
-              <span>AI • FULL-STACK • EV</span>
-            </div>
-            <div className="hero-hud-chip chip-top-right" aria-hidden="true">
-              <Sparkles size={14} className="hud-chip-icon-red" />
-              <span>{personalInfo.location}</span>
-            </div>
-
-            <div className="avatar-frame">
-              <img
-                src={personalInfo.avatar}
-                alt={personalInfo.name}
-                className="avatar-img"
-              />
-            </div>
-
-            {/* Social Media Icons Dock */}
-            <div className="social-icons">
-              {personalInfo.socials?.github && (
-                <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub">
-                  <Github size={19} />
-                </a>
-              )}
-              {personalInfo.socials?.instagram && (
-                <a href={personalInfo.socials.instagram} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram">
-                  <Instagram size={19} />
-                </a>
-              )}
-              {personalInfo.socials?.twitter && (
-                <a href={personalInfo.socials.twitter} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="X / Twitter">
-                  <Twitter size={19} />
-                </a>
-              )}
-              {personalInfo.socials?.linkedin && (
-                <a href={personalInfo.socials.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
-                  <Linkedin size={19} />
-                </a>
-              )}
+              {/* Social Media Icons Dock */}
+              <div className="social-icons">
+                {personalInfo.socials?.github && (
+                  <a href={personalInfo.socials.github} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="GitHub">
+                    <Github size={19} />
+                  </a>
+                )}
+                {personalInfo.socials?.instagram && (
+                  <a href={personalInfo.socials.instagram} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="Instagram">
+                    <Instagram size={19} />
+                  </a>
+                )}
+                {personalInfo.socials?.twitter && (
+                  <a href={personalInfo.socials.twitter} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="X / Twitter">
+                    <Twitter size={19} />
+                  </a>
+                )}
+                {personalInfo.socials?.linkedin && (
+                  <a href={personalInfo.socials.linkedin} target="_blank" rel="noopener noreferrer" className="social-icon" aria-label="LinkedIn">
+                    <Linkedin size={19} />
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -153,7 +167,7 @@ export const Hero = () => {
       <style>{`
         .hero-section {
           position: relative;
-          padding: 4.5rem 0 5rem;
+          padding: 2.2rem 0 5rem;
           overflow: hidden;
           min-height: calc(100vh - 76px);
           display: flex;
@@ -163,140 +177,155 @@ export const Hero = () => {
           --hrx: 0deg;
           --hry: 0deg;
         }
-        .hero-glow-1 {
-          position: absolute;
-          top: -180px;
-          left: -160px;
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, rgba(0, 180, 255, 0.22) 0%, transparent 70%);
-          filter: blur(50px);
-          pointer-events: none;
-          z-index: 0;
+        .jarvis-boot-strip {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 0.75rem;
+          padding: 0.65rem 1rem;
+          margin-bottom: 2.4rem;
+          border-radius: var(--radius-md);
+          background: rgba(0, 240, 255, 0.05);
+          border: 1px solid var(--accent-soft-border);
+          backdrop-filter: blur(12px);
         }
-        .hero-glow-2 {
-          position: absolute;
-          bottom: -200px;
-          right: -120px;
-          width: 650px;
-          height: 650px;
-          background: radial-gradient(circle, rgba(255, 46, 76, 0.2) 0%, transparent 70%);
-          filter: blur(60px);
-          pointer-events: none;
-          z-index: 0;
+        .boot-banner-left {
+          display: flex;
+          align-items: center;
+          gap: 0.6rem;
+        }
+        .boot-dot {
+          width: 9px;
+          height: 9px;
+          border-radius: 50%;
+          background: var(--accent-primary);
+          box-shadow: 0 0 12px var(--accent-primary);
+          animation: pulseGlow 2s ease-in-out infinite;
+        }
+        .boot-cmd-text {
+          font-family: var(--font-mono);
+          font-size: 0.74rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          color: var(--accent-primary);
+        }
+        .boot-telemetry-pills {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 0.45rem;
+        }
+        .hud-status-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 0.35rem;
+          padding: 0.24rem 0.62rem;
+          border-radius: var(--radius-sm);
+          background: rgba(0, 136, 255, 0.1);
+          border: 1px solid rgba(0, 240, 255, 0.25);
+          font-family: var(--font-mono);
+          font-size: 0.66rem;
+          font-weight: 700;
+          letter-spacing: 0.06em;
+          color: var(--text-muted);
+        }
+        .hud-status-pill.pill-emerald {
+          color: var(--accent-emerald);
+          border-color: rgba(0, 255, 163, 0.32);
+          background: rgba(0, 255, 163, 0.08);
         }
         .hero-grid {
           display: grid;
           grid-template-columns: 1.12fr 0.88fr;
-          gap: 3.5rem;
+          gap: 3rem;
           align-items: center;
           position: relative;
-          z-index: 1;
+          z-index: 2;
         }
         .hero-content {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 1.25rem;
-        }
-        .hero-top-meta {
-          display: flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 0.85rem;
-        }
-        .hero-kicker {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.4rem;
-          font-family: var(--font-mono);
-          font-size: 0.72rem;
-          font-weight: 700;
-          letter-spacing: 0.14em;
-          color: var(--accent-primary);
-          padding: 0.36rem 0.78rem;
-          border-radius: var(--radius-full);
-          border: 1px solid var(--border-light);
-          background: rgba(10, 14, 24, 0.65);
-        }
-        [data-theme="light"] .hero-kicker {
-          background: rgba(255, 255, 255, 0.8);
+          gap: 1.15rem;
         }
         .hero-text {
           display: flex;
           flex-direction: column;
           align-items: flex-start;
-          gap: 0.75rem;
+          gap: 0.7rem;
         }
         .hero-greeting {
           font-family: var(--font-mono);
-          font-size: 0.85rem;
+          font-size: 0.82rem;
           font-weight: 700;
-          letter-spacing: 0.32em;
-          color: var(--text-dim);
+          letter-spacing: 0.22em;
+          color: var(--accent-primary);
         }
         .hero-title {
           font-family: var(--font-display);
-          font-size: clamp(2.65rem, 5.2vw, 4.35rem);
-          font-weight: 700;
-          line-height: 1.02;
+          font-size: clamp(2.4rem, 4.8vw, 4rem);
+          font-weight: 800;
+          line-height: 1.05;
           margin: 0;
-          letter-spacing: -0.04em;
+          letter-spacing: 0.01em;
           color: var(--text-main);
-          text-shadow: 0 10px 40px rgba(0, 180, 255, 0.15);
+          text-shadow: 0 0 36px rgba(0, 240, 255, 0.25);
         }
         .hero-title-subtitle {
-          font-family: var(--font-display);
-          font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+          font-family: var(--font-hud);
+          font-size: clamp(1.38rem, 2.4vw, 2rem);
           font-weight: 700;
           line-height: 1.2;
-          margin: 0.15rem 0 0.3rem;
-          letter-spacing: -0.02em;
+          margin: 0.1rem 0 0.25rem;
+          letter-spacing: 0.03em;
           background: var(--gradient-brand);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
         }
         .hero-tagline {
-          font-size: 1.08rem;
+          font-size: 1.06rem;
           font-weight: 600;
           color: var(--text-main);
-          opacity: 0.92;
+          opacity: 0.94;
           max-width: 560px;
         }
         .hero-bio {
-          font-size: 0.95rem;
+          font-size: 0.94rem;
           color: var(--text-muted);
           line-height: 1.72;
           max-width: 560px;
+          padding-left: 0.9rem;
+          border-left: 2px solid var(--accent-soft-border);
         }
         .hero-actions {
           display: flex;
           gap: 1rem;
-          margin-top: 1.15rem;
+          margin-top: 1.1rem;
           flex-wrap: wrap;
         }
         .hero-actions .btn {
-          padding: 0.92rem 2rem;
-          font-size: 0.96rem;
+          padding: 0.9rem 1.95rem;
         }
         .hero-scroll-cue {
-          margin-top: 1.4rem;
+          margin-top: 1.2rem;
           display: inline-flex;
           align-items: center;
           gap: 0.6rem;
           background: transparent;
           border: none;
-          color: var(--text-dim);
+          color: var(--accent-primary);
           font-family: var(--font-mono);
           font-size: 0.72rem;
           font-weight: 700;
           letter-spacing: 0.18em;
           cursor: pointer;
-          transition: color var(--transition-fast);
+          opacity: 0.82;
+          transition: opacity var(--transition-fast);
         }
         .hero-scroll-cue:hover {
-          color: var(--accent-primary);
+          opacity: 1;
         }
         .scroll-cue-line {
           width: 28px;
@@ -307,7 +336,7 @@ export const Hero = () => {
           animation: float 2.2s ease-in-out infinite;
         }
 
-        /* Interactive 3D Eclipse Holo-Stage */
+        /* Holographic Arc-Reactor 3D Portrait Stage */
         .hero-visual {
           display: flex;
           justify-content: center;
@@ -325,57 +354,43 @@ export const Hero = () => {
           transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           transform-style: preserve-3d;
         }
-        .eclipse-corona {
+        .reactor-aura {
           position: absolute;
           width: 390px;
           height: 390px;
           border-radius: 50%;
-          background: radial-gradient(
-            circle at 35% 35%,
-            rgba(0, 180, 255, 0.42) 0%,
-            rgba(37, 99, 235, 0.18) 38%,
-            rgba(255, 46, 76, 0.32) 72%,
-            transparent 78%
-          );
-          filter: blur(26px);
+          background: radial-gradient(circle, rgba(0, 240, 255, 0.28) 0%, rgba(0, 136, 255, 0.14) 45%, transparent 72%);
+          filter: blur(22px);
           transform: translate3d(calc(var(--hx) * -0.5), calc(var(--hy) * -0.5), -30px);
-          transition: transform 0.25s ease-out;
           pointer-events: none;
         }
-        .eclipse-ring {
+        .hud-svg-reticle {
           position: absolute;
-          border-radius: 50%;
+          inset: 0;
+          width: 100%;
+          height: 100%;
           pointer-events: none;
         }
-        .eclipse-ring-outer {
-          width: 416px;
-          height: 416px;
-          border: 1px dashed rgba(0, 180, 255, 0.42);
-          border-top-color: rgba(255, 46, 76, 0.65);
-          animation: orbitSpin 26s linear infinite;
+        .reticle-outer {
+          animation: orbitSpin 30s linear infinite;
         }
-        .eclipse-ring-inner {
-          width: 368px;
-          height: 368px;
-          border: 1.5px solid rgba(255, 46, 76, 0.32);
-          border-bottom-color: rgba(0, 180, 255, 0.72);
-          border-left-color: transparent;
+        .reticle-inner {
           animation: orbitSpinReverse 18s linear infinite;
         }
         .avatar-frame {
           position: relative;
-          width: 325px;
-          height: 325px;
+          width: 300px;
+          height: 300px;
           border-radius: 50%;
-          padding: 9px;
-          background: linear-gradient(145deg, rgba(0, 180, 255, 0.55), rgba(10, 14, 24, 0.9) 48%, rgba(255, 46, 76, 0.55));
+          padding: 8px;
+          background: linear-gradient(145deg, rgba(0, 240, 255, 0.72), rgba(2, 8, 20, 0.9) 50%, rgba(0, 136, 255, 0.72));
           box-shadow:
-            0 25px 60px rgba(0, 0, 0, 0.75),
-            0 0 45px rgba(0, 180, 255, 0.28),
-            0 0 45px rgba(255, 46, 76, 0.22);
+            0 0 48px rgba(0, 240, 255, 0.35),
+            inset 0 0 28px rgba(0, 240, 255, 0.25);
           display: flex;
           align-items: center;
           justify-content: center;
+          overflow: hidden;
           transform: translate3d(calc(var(--hx) * 0.4), calc(var(--hy) * 0.4), 24px);
           transition: transform 0.25s ease-out;
         }
@@ -384,42 +399,53 @@ export const Hero = () => {
           height: 100%;
           object-fit: cover;
           border-radius: 50%;
-          filter: contrast(1.06) saturate(1.06);
+          filter: contrast(1.06) saturate(1.04);
           background-color: var(--bg-secondary);
+        }
+        .avatar-scan-beam {
+          position: absolute;
+          left: 0;
+          right: 0;
+          height: 36px;
+          background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.25), transparent);
+          border-bottom: 1.5px solid rgba(0, 240, 255, 0.7);
+          animation: avatarScan 4.5s ease-in-out infinite;
+          pointer-events: none;
+        }
+        @keyframes avatarScan {
+          0%, 100% { transform: translateY(-160px); opacity: 0.25; }
+          50% { transform: translateY(160px); opacity: 0.85; }
         }
         .hero-hud-chip {
           position: absolute;
           display: inline-flex;
           align-items: center;
           gap: 0.45rem;
-          padding: 0.48rem 0.85rem;
+          padding: 0.45rem 0.85rem;
           border-radius: var(--radius-full);
           background: var(--glass-bg);
           backdrop-filter: blur(16px);
-          border: 1px solid var(--glass-border);
-          box-shadow: var(--glass-shadow);
+          border: 1px solid var(--accent-soft-border);
+          box-shadow: 0 0 20px rgba(0, 240, 255, 0.22);
           font-family: var(--font-mono);
-          font-size: 0.7rem;
+          font-size: 0.68rem;
           font-weight: 700;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
           color: var(--text-main);
           z-index: 6;
           white-space: nowrap;
         }
         .chip-top-left {
-          top: 26px;
-          left: -12px;
+          top: 32px;
+          left: -10px;
           transform: translate3d(calc(var(--hx) * 0.75), calc(var(--hy) * 0.75), 40px);
-          border-color: var(--accent-soft-border);
         }
         .chip-top-right {
-          top: 66px;
-          right: -18px;
+          top: 72px;
+          right: -14px;
           transform: translate3d(calc(var(--hx) * -0.65), calc(var(--hy) * 0.65), 45px);
-          border-color: var(--accent-red-border);
         }
-        .hud-chip-icon-blue { color: var(--accent-primary); }
-        .hud-chip-icon-red { color: var(--accent-red); }
+        .hud-chip-icon { color: var(--accent-primary); }
 
         .social-icons {
           position: absolute;
@@ -432,16 +458,16 @@ export const Hero = () => {
           border-radius: var(--radius-full);
           background: var(--glass-bg);
           backdrop-filter: blur(16px);
-          border: 1px solid var(--glass-border);
-          box-shadow: var(--glass-shadow);
+          border: 1px solid var(--accent-soft-border);
+          box-shadow: 0 0 24px rgba(0, 240, 255, 0.2);
           z-index: 10;
         }
         .social-icon {
           width: 40px;
           height: 40px;
           border-radius: 50%;
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid var(--border-light);
+          background: rgba(0, 240, 255, 0.06);
+          border: 1px solid var(--accent-soft-border);
           color: var(--text-main);
           display: flex;
           align-items: center;
@@ -452,56 +478,41 @@ export const Hero = () => {
         .social-icon:hover {
           background: var(--gradient-btn);
           border-color: transparent;
-          color: #ffffff;
+          color: var(--on-accent);
           transform: translateY(-3px);
-          box-shadow: 0 6px 18px rgba(0, 180, 255, 0.45);
+          box-shadow: 0 0 22px rgba(0, 240, 255, 0.65);
         }
 
         @media (max-width: 1024px) {
           .hero-grid {
             grid-template-columns: 1fr;
-            gap: 3rem;
+            gap: 2.8rem;
             text-align: center;
           }
-          .hero-content, .hero-text, .hero-top-meta {
+          .hero-content, .hero-text {
             align-items: center;
-            justify-content: center;
+          }
+          .hero-bio {
+            border-left: none;
+            padding-left: 0;
           }
           .hero-actions, .hero-scroll-cue {
             justify-content: center;
           }
-          .hero-3d-stage {
-            width: 340px;
-            height: 340px;
-          }
-          .eclipse-corona { width: 310px; height: 310px; }
-          .eclipse-ring-outer { width: 330px; height: 330px; }
-          .eclipse-ring-inner { width: 292px; height: 292px; }
-          .avatar-frame { width: 256px; height: 256px; }
-          .chip-top-left { top: 8px; left: -4px; }
-          .chip-top-right { top: 44px; right: -4px; }
+          .hero-3d-stage { width: 340px; height: 340px; }
+          .reactor-aura { width: 300px; height: 300px; }
+          .avatar-frame { width: 238px; height: 238px; }
+          .chip-top-left { top: 10px; left: 0; }
+          .chip-top-right { top: 44px; right: 0; }
         }
         @media (max-width: 640px) {
-          .hero-section {
-            padding: 3rem 0 4rem;
-            min-height: auto;
-          }
-          .hero-3d-stage {
-            width: 285px;
-            height: 285px;
-          }
-          .eclipse-corona { width: 260px; height: 260px; }
-          .eclipse-ring-outer { width: 278px; height: 278px; }
-          .eclipse-ring-inner { width: 244px; height: 244px; }
-          .avatar-frame { width: 215px; height: 215px; }
+          .boot-telemetry-pills { display: none; }
+          .hero-3d-stage { width: 280px; height: 280px; }
+          .reactor-aura { width: 250px; height: 250px; }
+          .avatar-frame { width: 196px; height: 196px; }
           .hero-hud-chip { display: none; }
-          .hero-actions {
-            flex-direction: column;
-            width: 100%;
-          }
-          .hero-actions .btn {
-            width: 100%;
-          }
+          .hero-actions { flex-direction: column; width: 100%; }
+          .hero-actions .btn { width: 100%; }
         }
       `}</style>
     </section>

@@ -12,6 +12,7 @@ export const Services = () => {
       <div className="container">
         <ScrollReveal animation="slide-up">
           <div className="section-header">
+            <span className="os-module-tag">SYS.05 // SERVICE PROTOCOLS MODULE</span>
             <div className="badge badge-glow">
               <Layers size={14} />
               <span>Services & Packages</span>
@@ -96,7 +97,7 @@ export const Services = () => {
           font-family: var(--font-mono);
           font-size: 0.78rem;
           font-weight: 700;
-          color: var(--accent-red);
+          color: var(--accent-primary);
         }
         .service-title {
           font-size: 1.35rem;
