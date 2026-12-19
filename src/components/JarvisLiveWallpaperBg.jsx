@@ -1,12 +1,28 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const JarvisLiveWallpaperBg = () => {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.pause();
+      return;
+    }
+    const timer = setTimeout(() => {
+      v.play().catch(() => {});
+    }, 350);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
-    <div className="jarvis-live-wallpaper-container">
+    <div className="jarvis-live-wallpaper-container" aria-hidden="true">
       <video
+        ref={videoRef}
         src="/video/jarvis_hud_opt.mp4"
         poster="/images/jarvis_preview.gif"
-        autoPlay
+        preload="metadata"
         loop
         muted
         playsInline
@@ -16,16 +32,14 @@ export const JarvisLiveWallpaperBg = () => {
       <style>{`
         .jarvis-live-wallpaper-container {
           position: fixed;
-          top: 0;
-          left: 0;
+          inset: 0;
           width: 100vw;
           height: 100vh;
           pointer-events: none;
           z-index: 0;
-          opacity: 0.36;
+          opacity: 0.34;
           overflow: hidden;
           mix-blend-mode: screen;
-          transition: all 0.4s ease;
         }
         .jarvis-video-element {
           width: 93vw;
@@ -35,17 +49,15 @@ export const JarvisLiveWallpaperBg = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%) scale(1.75);
-          filter: contrast(115%) brightness(1.08) saturate(1.35) drop-shadow(0 0 28px rgba(0, 240, 255, 0.45));
-          transition: filter 0.4s ease;
+          filter: contrast(115%) saturate(1.3);
         }
 
-        /* Light Theme Adaptation */
         [data-theme="light"] .jarvis-live-wallpaper-container {
           mix-blend-mode: multiply;
-          opacity: 0.28;
+          opacity: 0.25;
         }
         [data-theme="light"] .jarvis-video-element {
-          filter: invert(0.92) hue-rotate(190deg) saturate(1.4) contrast(145%);
+          filter: invert(0.92) hue-rotate(190deg) saturate(1.35) contrast(140%);
         }
 
         @media (max-width: 768px) {
@@ -55,7 +67,7 @@ export const JarvisLiveWallpaperBg = () => {
             transform: translate(-50%, -50%) scale(1.75);
           }
           .jarvis-live-wallpaper-container {
-            opacity: 0.35;
+            opacity: 0.24;
           }
         }
       `}</style>

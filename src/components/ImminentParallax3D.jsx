@@ -55,20 +55,25 @@ export const ImminentParallax3D = () => {
     };
 
     const animate = () => {
+      rafId = requestAnimationFrame(animate);
+      if (document.hidden) return;
+
       const mx = ix * ww * (scalarX / 100);
       const my = iy * wh * (scalarY / 100);
 
-      vx += (mx - vx) * frictionX;
-      vy += (my - vy) * frictionY;
+      const dx = mx - vx;
+      const dy = my - vy;
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) return;
+
+      vx += dx * frictionX;
+      vy += dy * frictionY;
 
       for (let i = 0; i < layers.length; i++) {
         const depth = depths[i];
-        const xOffset = (vx * depth * (invertX ? -1 : 1)).toFixed(2);
-        const yOffset = (vy * depth * (invertY ? -1 : 1)).toFixed(2);
+        const xOffset = (vx * depth * (invertX ? -1 : 1)).toFixed(1);
+        const yOffset = (vy * depth * (invertY ? -1 : 1)).toFixed(1);
         layers[i].style.transform = `translate3d(${xOffset}px, ${yOffset}px, 0)`;
       }
-
-      rafId = requestAnimationFrame(animate);
     };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
@@ -174,29 +179,29 @@ export const ImminentParallax3D = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%) scale(0.92);
-          opacity: 0.24;
-          filter: invert(1) sepia(1) saturate(5) hue-rotate(175deg) drop-shadow(0 0 36px rgba(0, 240, 255, 0.45));
+          opacity: 0.22;
+          filter: invert(1) sepia(1) saturate(4.5) hue-rotate(175deg);
         }
         [data-theme="light"] .imminent-sphere {
-          filter: sepia(1) saturate(4) hue-rotate(185deg) drop-shadow(0 0 28px rgba(2, 132, 199, 0.35));
-          opacity: 0.22;
+          filter: sepia(1) saturate(4) hue-rotate(185deg);
+          opacity: 0.2;
         }
         .imminent-flake {
           position: absolute;
-          opacity: 0.48;
-          filter: invert(1) sepia(1) saturate(5) hue-rotate(190deg) brightness(1.2) drop-shadow(0 0 18px rgba(0, 240, 255, 0.45));
+          opacity: 0.44;
+          filter: invert(1) sepia(1) saturate(4.5) hue-rotate(190deg) brightness(1.15);
         }
         .f-d2-1, .f-d3-3, .f-d5 {
-          filter: invert(1) sepia(1) saturate(6) hue-rotate(275deg) brightness(1.2) drop-shadow(0 0 18px rgba(236, 72, 153, 0.45));
+          filter: invert(1) sepia(1) saturate(5) hue-rotate(275deg) brightness(1.15);
         }
         [data-theme="light"] .imminent-flake {
-          filter: sepia(1) saturate(4.5) hue-rotate(185deg) brightness(0.85);
-          opacity: 0.36;
+          filter: sepia(1) saturate(4) hue-rotate(185deg) brightness(0.85);
+          opacity: 0.34;
         }
         [data-theme="light"] .f-d2-1,
         [data-theme="light"] .f-d3-3,
         [data-theme="light"] .f-d5 {
-          filter: sepia(1) saturate(5) hue-rotate(280deg) brightness(0.85);
+          filter: sepia(1) saturate(4.5) hue-rotate(280deg) brightness(0.85);
         }
         .imminent-flake img {
           display: block;

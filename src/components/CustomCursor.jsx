@@ -1,94 +1,112 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+
+const INTERACTIVE_SELECTOR = 'a, button, input, select, textarea, .glass-card, .admin-tab, [role="button"]';
 
 export const CustomCursor = () => {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [trailingPos, setTrailingPos] = useState({ x: -100, y: -100 });
-  const [isHovered, setIsHovered] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef(null);
+  const dotRef = useRef(null);
+  const ringRef = useRef(null);
 
   useEffect(() => {
-    // Disable custom cursor on touch screens
-    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
 
-    const updateCursor = (e) => {
-      setPosition({ x: e.clientX, y: e.clientY });
-      if (!isVisible) setIsVisible(true);
+    let mx = -100;
+    let my = -100;
+    let tx = -100;
+    let ty = -100;
+    let visible = false;
+    let rafId = null;
+
+    const show = () => {
+      if (!visible && containerRef.current) {
+        visible = true;
+        containerRef.current.style.opacity = '1';
+      }
     };
 
-    const handleMouseDown = () => setIsClicked(true);
-    const handleMouseUp = () => setIsClicked(false);
-    const handleMouseLeave = () => setIsVisible(false);
-    const handleMouseEnter = () => setIsVisible(true);
-
-    window.addEventListener('mousemove', updateCursor);
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    document.addEventListener('mouseleave', handleMouseLeave);
-    document.addEventListener('mouseenter', handleMouseEnter);
-
-    const handleElementHover = () => {
-      const interactiveEls = document.querySelectorAll('a, button, input, select, textarea, .glass-card, .admin-tab, [role="button"]');
-      interactiveEls.forEach((el) => {
-        el.addEventListener('mouseenter', () => setIsHovered(true));
-        el.addEventListener('mouseleave', () => setIsHovered(false));
-      });
+    const hide = () => {
+      if (visible && containerRef.current) {
+        visible = false;
+        containerRef.current.style.opacity = '0';
+      }
     };
 
-    handleElementHover();
-    const interval = setInterval(handleElementHover, 2500);
+    const onMouseMove = (e) => {
+      mx = e.clientX;
+      my = e.clientY;
+      if (!visible) {
+        tx = mx;
+        ty = my;
+        show();
+      }
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+      }
+    };
+
+    const onMouseOver = (e) => {
+      const hit = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SELECTOR) : null;
+      if (dotRef.current) dotRef.current.classList.toggle('hovered', !!hit);
+      if (ringRef.current) ringRef.current.classList.toggle('hovered', !!hit);
+    };
+
+    const onMouseDown = () => {
+      if (dotRef.current) dotRef.current.classList.add('clicked');
+      if (ringRef.current) ringRef.current.classList.add('clicked');
+    };
+
+    const onMouseUp = () => {
+      if (dotRef.current) dotRef.current.classList.remove('clicked');
+      if (ringRef.current) ringRef.current.classList.remove('clicked');
+    };
+
+    const tick = () => {
+      if (visible && ringRef.current) {
+        tx += (mx - tx) * 0.22;
+        ty += (my - ty) * 0.22;
+        ringRef.current.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+      }
+      rafId = requestAnimationFrame(tick);
+    };
+
+    window.addEventListener('mousemove', onMouseMove, { passive: true });
+    document.addEventListener('mouseover', onMouseOver, { passive: true });
+    window.addEventListener('mousedown', onMouseDown, { passive: true });
+    window.addEventListener('mouseup', onMouseUp, { passive: true });
+    document.addEventListener('mouseleave', hide);
+    document.addEventListener('mouseenter', show);
+    rafId = requestAnimationFrame(tick);
 
     return () => {
-      window.removeEventListener('mousemove', updateCursor);
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
-      document.removeEventListener('mouseleave', handleMouseLeave);
-      document.removeEventListener('mouseenter', handleMouseEnter);
-      clearInterval(interval);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('mousemove', onMouseMove);
+      document.removeEventListener('mouseover', onMouseOver);
+      window.removeEventListener('mousedown', onMouseDown);
+      window.removeEventListener('mouseup', onMouseUp);
+      document.removeEventListener('mouseleave', hide);
+      document.removeEventListener('mouseenter', show);
     };
   }, []);
 
-  useEffect(() => {
-    if (!isVisible) return;
-    let animationFrameId;
-    const follow = () => {
-      setTrailingPos((prev) => ({
-        x: prev.x + (position.x - prev.x) * 0.18,
-        y: prev.y + (position.y - prev.y) * 0.18,
-      }));
-      animationFrameId = requestAnimationFrame(follow);
-    };
-    animationFrameId = requestAnimationFrame(follow);
-    return () => cancelAnimationFrame(animationFrameId);
-  }, [position, isVisible]);
-
-  if (!isVisible) return null;
-
   return (
-    <div className="custom-cursor-container">
-      {/* Primary Dot Cursor */}
-      <div 
-        className={`cursor-dot ${isHovered ? 'hovered' : ''} ${isClicked ? 'clicked' : ''}`} 
-        style={{ transform: `translate3d(${position.x}px, ${position.y}px, 0)` }}
-      />
-      {/* Trailing Outer Ring Cursor */}
-      <div 
-        className={`cursor-ring ${isHovered ? 'hovered' : ''} ${isClicked ? 'clicked' : ''}`} 
-        style={{ transform: `translate3d(${trailingPos.x}px, ${trailingPos.y}px, 0)` }}
-      />
+    <div ref={containerRef} className="custom-cursor-container" style={{ opacity: 0 }}>
+      <div ref={dotRef} className="cursor-dot" />
+      <div ref={ringRef} className="cursor-ring" />
 
       <style>{`
-        @media (pointer: coarse) {
+        @media (pointer: coarse), (prefers-reduced-motion: reduce) {
           .custom-cursor-container { display: none !important; }
         }
         .custom-cursor-container {
           position: fixed;
-          top: 0;
-          left: 0;
+          inset: 0;
           width: 100vw;
           height: 100vh;
           pointer-events: none;
           z-index: 999999;
+          transition: opacity 0.15s ease;
         }
         .cursor-dot {
           position: fixed;
@@ -99,8 +117,8 @@ export const CustomCursor = () => {
           background: #ffffff;
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
-          transition: width 0.2s, height 0.2s, background-color 0.2s, box-shadow 0.2s;
+          box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+          transition: width 0.16s, height 0.16s, background-color 0.16s, box-shadow 0.16s;
           will-change: transform;
         }
         .cursor-dot.hovered {
@@ -109,7 +127,7 @@ export const CustomCursor = () => {
           top: -5.5px;
           left: -5.5px;
           background: #00f0ff;
-          box-shadow: 0 0 18px #00f0ff, 0 0 34px rgba(236, 72, 153, 0.75);
+          box-shadow: 0 0 16px #00f0ff, 0 0 28px rgba(236, 72, 153, 0.7);
         }
         .cursor-ring {
           position: fixed;
@@ -120,22 +138,20 @@ export const CustomCursor = () => {
           border: 1.5px dashed rgba(255, 255, 255, 0.55);
           border-radius: 50%;
           pointer-events: none;
-          box-shadow: 0 0 14px rgba(255, 255, 255, 0.15);
-          transition: width 0.25s ease-out, height 0.25s ease-out, top 0.25s ease-out, left 0.25s ease-out, border-color 0.25s, box-shadow 0.25s;
+          transition: width 0.2s ease-out, height 0.2s ease-out, top 0.2s ease-out, left 0.2s ease-out, border-color 0.2s, box-shadow 0.2s;
           will-change: transform;
         }
         .cursor-ring.hovered {
-          top: -28px;
-          left: -28px;
-          width: 56px;
-          height: 56px;
+          top: -26px;
+          left: -26px;
+          width: 52px;
+          height: 52px;
           border-style: solid;
           border-color: #00f0ff;
-          background: rgba(0, 240, 255, 0.09);
-          box-shadow: 0 0 32px rgba(0, 240, 255, 0.45);
+          background: rgba(0, 240, 255, 0.08);
+          box-shadow: 0 0 24px rgba(0, 240, 255, 0.42);
         }
         .cursor-ring.clicked {
-          transform: scale(0.84);
           border-color: #ec4899;
         }
       `}</style>

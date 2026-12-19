@@ -93,10 +93,10 @@ export const PortfolioProvider = ({ children }) => {
   useEffect(() => {
     fetchGlobalData();
 
-    // Non-intrusive background sync (15s) for optimal page speed and 0 latency
+    // Non-intrusive background sync (60s) for optimal page speed and 0 latency
     const intervalId = setInterval(() => {
       fetchGlobalData();
-    }, 15000);
+    }, 60000);
 
     // Sync across tabs in the same browser via storage event
     const handleStorageChange = (e) => {

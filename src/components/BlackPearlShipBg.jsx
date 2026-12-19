@@ -1,32 +1,39 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export const BlackPearlShipBg = () => {
-  const [rotation, setRotation] = useState(0);
+  const frameRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = null;
+
+    const updateRotation = () => {
+      rafId = null;
+      if (!frameRef.current) return;
       const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
       const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / (height || 1)) * 360; // 0 to 360 degrees rotation
-      setRotation(scrolled);
+      const scrolled = (winScroll / (height || 1)) * 360;
+      frameRef.current.style.transform = `rotate(${scrolled.toFixed(1)}deg)`;
+    };
+
+    const handleScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateRotation);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   return (
-    <div className="black-pearl-ship-container">
-      <div 
-        className="black-pearl-frame"
-        style={{
-          transform: `rotate(${rotation}deg)`
-        }}
-      >
+    <div className="black-pearl-ship-container" aria-hidden="true">
+      <div ref={frameRef} className="black-pearl-frame">
         <img 
           src="/images/black_pearl_ship.png" 
           alt="Black Pearl Pirate Ship" 
           className="black-pearl-img"
+          loading="lazy"
         />
       </div>
 
@@ -35,14 +42,13 @@ export const BlackPearlShipBg = () => {
           position: fixed;
           top: 50%;
           right: 3%;
-          width: 440px;
-          height: 440px;
+          width: 420px;
+          height: 420px;
           transform: translateY(-50%);
           pointer-events: none;
           z-index: 0;
-          opacity: 0.34;
+          opacity: 0.3;
           mix-blend-mode: screen;
-          transition: all 0.4s ease;
         }
         .black-pearl-frame {
           width: 100%;
@@ -51,9 +57,8 @@ export const BlackPearlShipBg = () => {
           display: flex;
           align-items: center;
           justify-content: center;
-          transition: transform 0.1s linear;
           will-change: transform;
-          filter: saturate(1.3) drop-shadow(0 0 42px rgba(0, 240, 255, 0.48)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
+          filter: saturate(1.25);
         }
         .black-pearl-img {
           width: 100%;
@@ -62,29 +67,28 @@ export const BlackPearlShipBg = () => {
           border-radius: 50%;
         }
 
-        /* Light Theme Adaptation */
         [data-theme="light"] .black-pearl-ship-container {
           mix-blend-mode: multiply;
-          opacity: 0.32;
+          opacity: 0.28;
         }
         [data-theme="light"] .black-pearl-frame {
-          filter: invert(0.85) saturate(1.4) drop-shadow(0 0 28px rgba(2, 132, 199, 0.38));
+          filter: invert(0.85) saturate(1.3);
         }
 
         @media (max-width: 1024px) {
           .black-pearl-ship-container {
-            width: 320px;
-            height: 320px;
+            width: 300px;
+            height: 300px;
             right: -40px;
-            opacity: 0.25;
+            opacity: 0.22;
           }
         }
         @media (max-width: 640px) {
           .black-pearl-ship-container {
-            width: 240px;
-            height: 240px;
+            width: 220px;
+            height: 220px;
             right: -60px;
-            opacity: 0.2;
+            opacity: 0.18;
           }
         }
       `}</style>

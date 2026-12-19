@@ -21,9 +21,11 @@ export const LiveCodeRainBg = () => {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     let animationFrameId;
+    let lastFrameTime = 0;
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -34,32 +36,37 @@ export const LiveCodeRainBg = () => {
     window.addEventListener('resize', resizeCanvas);
 
     const fontSize = 14;
-    const colSpacing = 170;
+    const colSpacing = window.innerWidth < 768 ? 220 : 185;
     const columnsCount = Math.floor(canvas.width / colSpacing) + 2;
 
     const darkColors = ['#00f0ff', '#38bdf8', '#a855f7', '#ec4899', '#00ffa3', '#fbbf24', '#3b82f6'];
     const lightColors = ['#0284c7', '#7c3aed', '#059669', '#db2777', '#d97706', '#2563eb', '#0891b2'];
-    
+
     const columns = Array.from({ length: columnsCount }).map((_, i) => ({
       x: (i * colSpacing) + 15,
       y: Math.random() * canvas.height,
-      speed: 0.6 + Math.random() * 0.7,
+      speed: 1.1 + Math.random() * 1.1,
       snippetIndex: Math.floor(Math.random() * DUMMY_CODE_SNIPPETS.length),
       charIndex: Math.floor(Math.random() * 20),
       colorIndex: i % darkColors.length,
-      opacity: 0.5 + Math.random() * 0.3
+      opacity: 0.55 + Math.random() * 0.25
     }));
 
-    const render = () => {
+    const render = (now) => {
+      animationFrameId = requestAnimationFrame(render);
+      if (document.hidden || now - lastFrameTime < 42) return; // ~24fps smooth & low CPU
+      lastFrameTime = now;
+
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const activeColors = isLight ? lightColors : darkColors;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.font = `700 ${fontSize}px "Fira Code", monospace`;
+      ctx.font = `700 ${fontSize}px "JetBrains Mono", monospace`;
 
-      columns.forEach((col) => {
+      for (let i = 0; i < columns.length; i++) {
+        const col = columns[i];
         const fullSnippet = DUMMY_CODE_SNIPPETS[col.snippetIndex];
-        col.charIndex += 0.16;
+        col.charIndex += 0.34;
 
         if (col.charIndex >= fullSnippet.length) {
           col.charIndex = 0;
@@ -68,11 +75,7 @@ export const LiveCodeRainBg = () => {
         }
 
         const visibleText = fullSnippet.substring(0, Math.floor(col.charIndex));
-        const color = activeColors[col.colorIndex];
-
-        ctx.shadowColor = color;
-        ctx.shadowBlur = isLight ? 2 : 8;
-        ctx.fillStyle = color;
+        ctx.fillStyle = activeColors[col.colorIndex];
         ctx.globalAlpha = isLight ? 0.65 : col.opacity;
         ctx.fillText(visibleText, col.x, col.y);
 
@@ -80,12 +83,10 @@ export const LiveCodeRainBg = () => {
         if (col.y > canvas.height + 40) {
           col.y = -30;
         }
-      });
-
-      animationFrameId = requestAnimationFrame(render);
+      }
     };
 
-    render();
+    animationFrameId = requestAnimationFrame(render);
 
     return () => {
       window.removeEventListener('resize', resizeCanvas);
@@ -105,7 +106,7 @@ export const LiveCodeRainBg = () => {
         height: '100vh',
         pointerEvents: 'none',
         zIndex: 0,
-        opacity: 0.45
+        opacity: 0.42
       }}
     />
   );

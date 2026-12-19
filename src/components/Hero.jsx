@@ -6,18 +6,24 @@ export const Hero = () => {
   const { data, setCurrentPage } = usePortfolio();
   const { personalInfo } = data;
   const stageRef = useRef(null);
+  const rafRef = useRef(null);
 
   const handleStageMouseMove = (e) => {
     if (window.matchMedia('(pointer: coarse)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el = stageRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-    el.style.setProperty('--hx', `${(nx * 14).toFixed(2)}px`);
-    el.style.setProperty('--hy', `${(ny * 14).toFixed(2)}px`);
-    el.style.setProperty('--hrx', `${(-ny * 8).toFixed(2)}deg`);
-    el.style.setProperty('--hry', `${(nx * 8).toFixed(2)}deg`);
+    if (!el || rafRef.current) return;
+    const clientX = e.clientX;
+    const clientY = e.clientY;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = null;
+      const rect = el.getBoundingClientRect();
+      const nx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+      const ny = ((clientY - rect.top) / rect.height - 0.5) * 2;
+      el.style.setProperty('--hx', `${(nx * 14).toFixed(1)}px`);
+      el.style.setProperty('--hy', `${(ny * 14).toFixed(1)}px`);
+      el.style.setProperty('--hrx', `${(-ny * 7).toFixed(1)}deg`);
+      el.style.setProperty('--hry', `${(nx * 7).toFixed(1)}deg`);
+    });
   };
 
   const resetStage = () => {
@@ -387,12 +393,8 @@ export const Hero = () => {
           align-items: center;
           justify-content: center;
           transform: perspective(1100px) rotateX(var(--hrx)) rotateY(var(--hry));
-          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+          transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
           transform-style: preserve-3d;
-          filter: grayscale(100%);
-        }
-        .hero-3d-stage:hover {
-          filter: grayscale(0%);
         }
         .reactor-aura {
           position: absolute;

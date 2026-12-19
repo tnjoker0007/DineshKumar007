@@ -43,9 +43,9 @@
   --border-light: rgba(255, 255, 255, 0.14);
   --border-glow: rgba(0, 240, 255, 0.78);
 
-  --glass-bg: rgba(10, 10, 10, 0.78);
+  --glass-bg: rgba(10, 12, 16, 0.84);
   --glass-border: rgba(255, 255, 255, 0.16);
-  --glass-shadow: 0 22px 55px -15px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 18px 45px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
   --gradient-brand: linear-gradient(135deg, #ffffff 0%, #d4d4d4 50%, #8a8a8a 100%);
   --gradient-btn: linear-gradient(135deg, #ffffff 0%, #d4d4d4 100%);
@@ -158,8 +158,8 @@ body {
 .glass-orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(110px);
-  opacity: 0.75;
+  filter: blur(85px);
+  opacity: 0.72;
   will-change: transform;
 }
 
@@ -340,20 +340,18 @@ h1, h2, h3, h4, h5, h6 {
 @keyframes pageReveal { 0% { opacity: 0; transform: translateY(12px); } 100% { opacity: 1; transform: translateY(0); } }
 
 /* ==========================================================================
-   MONOCHROME GLASS CARD — POPS FULL COLOR ONLY ON HOVER
+   MONOCHROME GLASS CARD — POPS FULL COLOR ONLY ON HOVER (GPU Optimized)
    ========================================================================== */
 .glass-card {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(130%);
-  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
   border-radius: var(--radius-lg);
-  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease, filter 0.35s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
-  transform-style: preserve-3d;
-  filter: grayscale(100%);
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.65)),
@@ -362,6 +360,29 @@ h1, h2, h3, h4, h5, h6 {
   background-repeat: no-repeat;
   background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
   background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+}
+
+/* Defer offscreen section rendering for fast scroll & reaction time */
+.about-section,
+.skills-section,
+.projects-section,
+.experience-section,
+.services-section,
+.testimonials-section,
+.footer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
+}
+
+@media (max-width: 768px) {
+  .jarvis-scanner-beam,
+  .jarvis-scanline-overlay {
+    display: none !important;
+  }
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 [data-theme="light"] .glass-card {
@@ -379,7 +400,6 @@ h1, h2, h3, h4, h5, h6 {
 
 /* HOVER ON CARD -> ONLY THAT CARD POPS INTO VIVID COLOR */
 .glass-card:hover {
-  filter: grayscale(0%);
   border-color: var(--pop-cyan);
   background-image:
     linear-gradient(to right, var(--pop-cyan), var(--pop-cyan)),
@@ -388,8 +408,8 @@ h1, h2, h3, h4, h5, h6 {
     linear-gradient(to top, var(--pop-pink), var(--pop-pink));
   box-shadow:
     var(--glass-shadow),
-    0 0 36px -8px rgba(0, 240, 255, 0.45),
-    0 0 26px -10px rgba(236, 72, 153, 0.35);
+    0 0 30px -8px rgba(0, 240, 255, 0.42),
+    0 0 22px -10px rgba(236, 72, 153, 0.32);
 }
 
 .glass-card:hover img {

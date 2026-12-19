@@ -16,7 +16,7 @@ export const Jarvis3DCoreBg = () => {
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({
-        antialias: !isMobile,
+        antialias: false,
         alpha: true,
         powerPreference: 'high-performance'
       });
@@ -24,7 +24,7 @@ export const Jarvis3DCoreBg = () => {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 1.75));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
@@ -169,7 +169,7 @@ export const Jarvis3DCoreBg = () => {
     reactorGroup.add(outerGeo);
 
     // 5. Floating Holographic Particle Field
-    const particleCount = isMobile ? 120 : isTablet ? 280 : 620;
+    const particleCount = isMobile ? 80 : isTablet ? 160 : 320;
     const positions = new Float32Array(particleCount * 3);
     const colors = new Float32Array(particleCount * 3);
 
@@ -237,13 +237,18 @@ export const Jarvis3DCoreBg = () => {
     let animId;
 
     const animate = () => {
+      if (!reducedMotion) {
+        animId = requestAnimationFrame(animate);
+        if (document.hidden) return;
+      }
+
       const elapsed = clock.getElapsedTime();
 
       if (!reducedMotion) {
         coreShaderMat.uniforms.uTime.value = elapsed;
 
-        currentMouseX += (targetMouseX - currentMouseX) * 0.045;
-        currentMouseY += (targetMouseY - currentMouseY) * 0.045;
+        currentMouseX += (targetMouseX - currentMouseX) * 0.05;
+        currentMouseY += (targetMouseY - currentMouseY) * 0.05;
 
         coreSphere.rotation.y += 0.004;
         coreCage.rotation.y -= 0.005;
@@ -263,7 +268,6 @@ export const Jarvis3DCoreBg = () => {
         particles.rotation.y = elapsed * 0.028 + currentMouseX * 0.14;
         particles.rotation.x = currentMouseY * 0.08 + scrollRatio * 0.4;
 
-        // Smooth camera parallax + scroll depth
         camera.position.x = currentMouseX * 1.15;
         camera.position.y = currentMouseY * 0.85 - scrollRatio * 1.4;
         camera.position.z = (isMobile ? 11.5 : 9.4) - scrollRatio * 1.6;
@@ -274,9 +278,6 @@ export const Jarvis3DCoreBg = () => {
       }
 
       renderer.render(scene, camera);
-      if (!reducedMotion) {
-        animId = requestAnimationFrame(animate);
-      }
     };
 
     animate();
