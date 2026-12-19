@@ -22,7 +22,7 @@ export const JarvisLiveWallpaperBg = () => {
           height: 100vh;
           pointer-events: none;
           z-index: 0;
-          opacity: 0.28;
+          opacity: 0.36;
           overflow: hidden;
           mix-blend-mode: screen;
           transition: all 0.4s ease;
@@ -35,17 +35,17 @@ export const JarvisLiveWallpaperBg = () => {
           top: 50%;
           left: 50%;
           transform: translate(-50%, -50%) scale(1.75);
-          filter: grayscale(100%) contrast(120%) brightness(1.05);
+          filter: contrast(115%) brightness(1.08) saturate(1.35) drop-shadow(0 0 28px rgba(0, 240, 255, 0.45));
           transition: filter 0.4s ease;
         }
 
         /* Light Theme Adaptation */
         [data-theme="light"] .jarvis-live-wallpaper-container {
           mix-blend-mode: multiply;
-          opacity: 0.2;
+          opacity: 0.28;
         }
         [data-theme="light"] .jarvis-video-element {
-          filter: grayscale(100%) invert(0.92) contrast(145%);
+          filter: invert(0.92) hue-rotate(190deg) saturate(1.4) contrast(145%);
         }
 
         @media (max-width: 768px) {

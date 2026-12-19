@@ -40,7 +40,7 @@ export const BlackPearlShipBg = () => {
           transform: translateY(-50%);
           pointer-events: none;
           z-index: 0;
-          opacity: 0.22;
+          opacity: 0.34;
           mix-blend-mode: screen;
           transition: all 0.4s ease;
         }
@@ -53,7 +53,7 @@ export const BlackPearlShipBg = () => {
           justify-content: center;
           transition: transform 0.1s linear;
           will-change: transform;
-          filter: grayscale(100%) drop-shadow(0 0 36px rgba(255, 255, 255, 0.25));
+          filter: saturate(1.3) drop-shadow(0 0 42px rgba(0, 240, 255, 0.48)) drop-shadow(0 0 24px rgba(168, 85, 247, 0.35));
         }
         .black-pearl-img {
           width: 100%;
@@ -65,10 +65,10 @@ export const BlackPearlShipBg = () => {
         /* Light Theme Adaptation */
         [data-theme="light"] .black-pearl-ship-container {
           mix-blend-mode: multiply;
-          opacity: 0.25;
+          opacity: 0.32;
         }
         [data-theme="light"] .black-pearl-frame {
-          filter: grayscale(100%) invert(0.85);
+          filter: invert(0.85) saturate(1.4) drop-shadow(0 0 28px rgba(2, 132, 199, 0.38));
         }
 
         @media (max-width: 1024px) {

@@ -52,11 +52,11 @@
   --gradient-cyan: linear-gradient(135deg, #ffffff 0%, #a3a3a3 100%);
   --gradient-dark: linear-gradient(180deg, #040404 0%, #0c0c0c 100%);
 
-  --orb-1-color: radial-gradient(circle, rgba(255, 255, 255, 0.09) 0%, transparent 72%);
-  --orb-2-color: radial-gradient(circle, rgba(212, 212, 212, 0.08) 0%, transparent 72%);
-  --orb-3-color: radial-gradient(circle, rgba(163, 163, 163, 0.07) 0%, transparent 72%);
-  --orb-4-color: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 72%);
-  --grid-line: rgba(255, 255, 255, 0.045);
+  --orb-1-color: radial-gradient(circle, rgba(0, 240, 255, 0.3) 0%, rgba(37, 99, 235, 0.1) 55%, transparent 75%);
+  --orb-2-color: radial-gradient(circle, rgba(236, 72, 153, 0.28) 0%, rgba(168, 85, 247, 0.1) 55%, transparent 75%);
+  --orb-3-color: radial-gradient(circle, rgba(16, 185, 129, 0.22) 0%, rgba(0, 240, 255, 0.08) 55%, transparent 75%);
+  --orb-4-color: radial-gradient(circle, rgba(168, 85, 247, 0.26) 0%, rgba(59, 130, 246, 0.09) 55%, transparent 75%);
+  --grid-line: rgba(0, 240, 255, 0.065);
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -112,11 +112,11 @@
   --gradient-cyan: linear-gradient(135deg, #0a0a0a 0%, #525252 100%);
   --gradient-dark: linear-gradient(180deg, #f4f4f4 0%, #e5e5e5 100%);
 
-  --orb-1-color: radial-gradient(circle, rgba(0, 0, 0, 0.06) 0%, transparent 72%);
-  --orb-2-color: radial-gradient(circle, rgba(0, 0, 0, 0.05) 0%, transparent 72%);
-  --orb-3-color: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0%, transparent 72%);
-  --orb-4-color: radial-gradient(circle, rgba(0, 0, 0, 0.04) 0%, transparent 72%);
-  --grid-line: rgba(0, 0, 0, 0.055);
+  --orb-1-color: radial-gradient(circle, rgba(2, 132, 199, 0.22) 0%, transparent 72%);
+  --orb-2-color: radial-gradient(circle, rgba(236, 72, 153, 0.18) 0%, transparent 72%);
+  --orb-3-color: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 72%);
+  --orb-4-color: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, transparent 72%);
+  --grid-line: rgba(2, 132, 199, 0.075);
 }
 
 /* Reset & Global Base */
@@ -179,7 +179,7 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 45%, transparent 100%);
 }
 
-/* Monochrome Scanline Overlay */
+/* Colourful Scanline Overlay */
 .jarvis-scanline-overlay {
   position: fixed;
   inset: 0;
@@ -187,8 +187,8 @@ body {
   z-index: 1;
   background: repeating-linear-gradient(
     0deg,
-    rgba(255, 255, 255, 0.015) 0px,
-    rgba(255, 255, 255, 0.015) 1px,
+    rgba(0, 240, 255, 0.018) 0px,
+    rgba(0, 240, 255, 0.018) 1px,
     transparent 1px,
     transparent 4px
   );
@@ -198,9 +198,9 @@ body {
   position: fixed;
   left: 0;
   right: 0;
-  height: 100px;
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.03) 50%, transparent 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: 110px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 240, 255, 0.06) 50%, transparent 100%);
+  border-bottom: 1px solid rgba(0, 240, 255, 0.22);
   pointer-events: none;
   z-index: 1;
   animation: jarvisSweep 11s linear infinite;
